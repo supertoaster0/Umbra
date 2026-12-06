@@ -78,7 +78,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1169743793]
-color = Color(0.35380003, 0.43920007, 0.61, 1)
+color = Color(0.351, 0.41400003, 0.54, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1846451941]
 environment = SubResource("Environment_qekre")

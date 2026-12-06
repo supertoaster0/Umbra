@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-const SPEED = 150
+const SPEED = 200
 const SLASH_VELOCITY = 300
 const STRIKE_VELOCITY = 1800
-const FRICTION = 0.76
+const FRICTION = 0.7
 var sword = preload("res://Scenes/hero_scenes/sword.tscn")
 var direction = Vector2(0, 1)
 var combo_meter = 0

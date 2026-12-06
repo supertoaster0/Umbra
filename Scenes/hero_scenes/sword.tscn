@@ -1,100 +1,83 @@
 [gd_scene format=3 uid="uid://cm4857drscoyh"]
 
-[ext_resource type="Texture2D" uid="uid://cg4qkvbq7mqq6" path="res://Assets/hero_assets/sword_assets/sword_slash1.png" id="1_0k4yp"]
 [ext_resource type="Script" uid="uid://bti4a56k3tvyb" path="res://Scenes/hero_scenes/sword.gd" id="1_m2o3s"]
-[ext_resource type="Texture2D" uid="uid://cl7rvxcfdb7xg" path="res://Assets/hero_assets/sword_assets/sword_slash2.png" id="2_m2o3s"]
-[ext_resource type="Texture2D" uid="uid://w637m60fxmh2" path="res://Assets/hero_assets/sword_assets/sword_slash3.png" id="3_7kafj"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lott0"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(0, 0, 64, 64)
+[ext_resource type="Texture2D" uid="uid://ctwbn205k5hy3" path="res://Assets/hero_assets/sword_assets/swordslash2.png" id="2_m2o3s"]
+[ext_resource type="Texture2D" uid="uid://drcubibkrwgee" path="res://Assets/hero_assets/sword_assets/swordslash1.png" id="3_7kafj"]
+[ext_resource type="Texture2D" uid="uid://dhud7yiqvbv14" path="res://Assets/hero_assets/sword_assets/swordattack.png" id="4_lott0"]
+[ext_resource type="AudioStream" uid="uid://loknv6r4go3f" path="res://Assets/audio/FastProjectile8.wav" id="5_7kafj"]
+[ext_resource type="AudioStream" uid="uid://cx3g1nk5ylh15" path="res://Assets/audio/SwordSwing5.wav" id="6_lott0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a7jxv"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_chsc8"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_keuvm"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(192, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0bbm"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(256, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jsvu4"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(320, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjkct"]
-atlas = ExtResource("1_0k4yp")
-region = Rect2(384, 0, 64, 64)
+atlas = ExtResource("2_m2o3s")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bl0je"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(0, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_phn4m"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1wvpn"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3rdca"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(192, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v31m6"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(256, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2oh2"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(320, 0, 64, 64)
+atlas = ExtResource("3_7kafj")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epkio"]
-atlas = ExtResource("2_m2o3s")
-region = Rect2(384, 0, 64, 64)
+atlas = ExtResource("4_lott0")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rgcel"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(0, 0, 64, 64)
+atlas = ExtResource("4_lott0")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kc1j7"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("4_lott0")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rtcri"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("4_lott0")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0qny"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o8npw"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ff1yy"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f1tj2"]
-atlas = ExtResource("3_7kafj")
-region = Rect2(384, 0, 64, 64)
+atlas = ExtResource("4_lott0")
+region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_awwja"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lott0")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a7jxv")
 }, {
@@ -135,15 +118,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2oh2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_epkio")
 }],
 "loop": 0,
 "name": &"slash2",
 "speed": 20.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epkio")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rgcel")
 }, {
@@ -155,19 +138,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r0qny")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o8npw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ff1yy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f1tj2")
 }],
 "loop": 0,
 "name": &"strike",
-"speed": 20.0
+"speed": 15.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
@@ -183,7 +157,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"slash1"
 autoplay = "slash1"
-frame = 6
+frame = 5
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413512805]
@@ -193,5 +167,12 @@ shape = SubResource("CircleShape2D_awwja")
 [node name="LifeTimer" type="Timer" parent="." unique_id=87830118]
 wait_time = 0.35
 autostart = true
+
+[node name="slashsfx" type="AudioStreamPlayer" parent="." unique_id=1470351844]
+stream = ExtResource("5_7kafj")
+volume_db = -5.379
+
+[node name="attacksfx" type="AudioStreamPlayer" parent="." unique_id=707997259]
+stream = ExtResource("6_lott0")
 
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
