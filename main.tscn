@@ -36,6 +36,17 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0xm2m")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qekre"]
+light_mode = 1
+
+[sub_resource type="Environment" id="Environment_qekre"]
+background_mode = 3
+tonemap_mode = 1
+glow_enabled = true
+glow_intensity = 1.17
+glow_bloom = 0.24
+glow_blend_mode = 0
+
 [node name="Main" type="Node" unique_id=1794512718]
 script = ExtResource("1_h2yge")
 
@@ -58,9 +69,16 @@ tile_map_data = PackedByteArray("AAAAAAMAAAABAAAAAAAAAAQAAAACAAIAAAAAAAUAAAADAAI
 tile_set = SubResource("TileSet_7dm0k")
 
 [node name="Hero" parent="." unique_id=949736591 instance=ExtResource("2_0xm2m")]
+material = SubResource("CanvasItemMaterial_qekre")
 position = Vector2(379, 347)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=366968677]
 position = Vector2(640, 360)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1169743793]
+color = Color(0.35380003, 0.43920007, 0.61, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1846451941]
+environment = SubResource("Environment_qekre")

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 200
+const SPEED = 150
 const SLASH_VELOCITY = 300
 const STRIKE_VELOCITY = 1800
 const FRICTION = 0.76
@@ -10,25 +10,42 @@ var combo_meter = 0
 var can_slash = true
 var can_combo = false
 
+@onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("left", "right", "up", "down").normalized()
 	velocity += input * SPEED
 	if Input.is_action_just_pressed("left"):
+		anim_sprite.play("side_walk")
+		anim_sprite.flip_h = true
 		direction.x = -1
 		if abs(input.y) == 0:
 			direction.y = 0
 	if Input.is_action_just_pressed("right"):
+		anim_sprite.play("side_walk")
+		anim_sprite.flip_h = false
 		direction.x = 1
 		if abs(input.y) == 0:
 			direction.y = 0
 	if Input.is_action_just_pressed("up"):
+		anim_sprite.play("front_walk")
 		direction.y = -1
 		if abs(input.x) == 0:
 			direction.x = 0
 	if Input.is_action_just_pressed("down"):
+		anim_sprite.play("back_walk")
 		direction.y = 1
 		if abs(input.x) == 0:
 			direction.x = 0
+			
+	if not input:
+		if direction.y == -1:
+			anim_sprite.play("front_idle")
+		elif direction.y == 1:
+			anim_sprite.play("back_idle")
+		elif direction.x == -1 or direction.x == 1:
+			anim_sprite.play("side_idle")
 
 	velocity *= FRICTION
 	if Input.is_action_just_pressed("attack") and can_slash:
