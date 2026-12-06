@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cpbqnylnlwrby"]
+
+[ext_resource type="Script" uid="uid://blts6wbqkmqm1" path="res://Scenes/hero_scenes/hero.gd" id="1_0gwp5"]
+[ext_resource type="Texture2D" uid="uid://cghqrs3ts1t2y" path="res://icon.svg" id="1_i128y"]
+[ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="2_pkwdm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0gwp5"]
+radius = 28.160255
+
+[node name="Hero" type="CharacterBody2D" unique_id=949736591]
+script = ExtResource("1_0gwp5")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=70909391]
+modulate = Color(1, 1, 1, 0.5294118)
+texture_filter = 1
+position = Vector2(0, 19)
+scale = Vector2(3, 3)
+texture = ExtResource("2_pkwdm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1602235763]
+position = Vector2(0, -5.9999995)
+scale = Vector2(0.4375, 0.4375)
+texture = ExtResource("1_i128y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726647546]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_0gwp5")
+
+[node name="ComboTimer" type="Timer" parent="." unique_id=280690474]
+wait_time = 0.8
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=561316842]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="ComboTimer" to="." method="_on_combo_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
