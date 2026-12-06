@@ -152,7 +152,7 @@ script = ExtResource("1_m2o3s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=551357297]
 texture_filter = 1
-position = Vector2(0, 13)
+position = Vector2(0, 29)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"slash1"
@@ -161,7 +161,7 @@ frame = 5
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1413512805]
-position = Vector2(0, 29)
+position = Vector2(0, 27)
 shape = SubResource("CircleShape2D_awwja")
 
 [node name="LifeTimer" type="Timer" parent="." unique_id=87830118]

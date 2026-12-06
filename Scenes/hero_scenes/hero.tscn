@@ -229,11 +229,11 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sde85"]
-size = Vector2(20, 62)
+size = Vector2(20, 52)
 
 [sub_resource type="Gradient" id="Gradient_q4w8u"]
-offsets = PackedFloat32Array(0.00625, 0.7375)
-colors = PackedColorArray(0.91, 0.90651166, 0.7007, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0.00625, 0.6754808, 0.7375)
+colors = PackedColorArray(0.91, 0.90651166, 0.7007, 1, 0.23871797, 0.23780286, 0.18381286, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_qekre"]
 gradient = SubResource("Gradient_q4w8u")
@@ -269,7 +269,6 @@ scale = Vector2(0.4375, 0.4375)
 texture = ExtResource("1_i128y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726647546]
-position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_sde85")
 
 [node name="ComboTimer" type="Timer" parent="." unique_id=280690474]

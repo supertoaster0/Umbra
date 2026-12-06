@@ -15,10 +15,14 @@ run/main_scene="uid://l5tn2roerbeq"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GAME="*uid://bjl6qjkkf8c3h"
+
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=1024
+window/size/viewport_height=896
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
