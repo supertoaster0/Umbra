@@ -88,10 +88,15 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
 radius = 26.076809
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c16j"]
+
 [node name="Wisp" type="RigidBody2D" unique_id=1495811398]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 4
+mass = 6.0
 gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 5.0
 script = ExtResource("1_la1ah")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=2085469006]
@@ -108,7 +113,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.6114676
+frame_progress = 0.07782221
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=923079081]
 position = Vector2(0, 10)
@@ -137,4 +142,15 @@ wait_time = 0.6
 one_shot = true
 autostart = true
 
+[node name="HurtTimer" type="Timer" parent="." unique_id=1502416809]
+wait_time = 0.4
+one_shot = true
+
+[node name="PlayerCollider" type="Area2D" parent="." unique_id=72526710]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=862122756]
+shape = SubResource("CircleShape2D_3c16j")
+
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]

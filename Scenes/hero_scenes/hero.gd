@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 const SPEED = 200
 const SLASH_VELOCITY = 300
@@ -14,6 +15,7 @@ var can_move = false
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
+	$AnimatedSprite2D/AnimationPlayer.play("RESET")
 	$CollisionShape2D.disabled = true
 	var tween = get_tree().create_tween()
 	$AnimatedSprite2D.position.y = -position.y - 120
@@ -64,7 +66,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 func slash(direction):
-	print(direction)
 	if combo_meter < 3:
 		combo_meter += 1
 	else:
@@ -95,3 +96,9 @@ func _on_combo_timer_timeout() -> void:
 func _on_fall_timer_timeout() -> void:
 	$CollisionShape2D.disabled = false
 	can_move = true
+
+func lose_health(damage):
+	$AnimatedSprite2D/AnimationPlayer.play("flash")
+	GAME.HEALTH -= damage
+	if GAME.HEALTH <= 0:
+		pass

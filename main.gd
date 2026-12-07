@@ -25,6 +25,7 @@ func generate_rooms(base, height):
 				room.position.x = (j - 3) * 1024
 				room.position.y = (i - 3) * 896
 				room.placement = Vector2(j, i)
+				room.Player = Player
 				add_child(room)
 
 func _process(delta: float) -> void:

@@ -8,7 +8,3 @@ var MAX_MANA = 11
 func reset():
 	HEALTH = MAX_HEALTH
 	MANA = 0
-
-func lose_health(damage):
-	if HEALTH <= 0:
-		pass

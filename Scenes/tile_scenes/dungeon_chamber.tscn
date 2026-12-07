@@ -37,7 +37,7 @@ texture_region_size = Vector2i(32, 32)
 
 [sub_resource type="TileSet" id="TileSet_v2dks"]
 tile_size = Vector2i(32, 32)
-physics_layer_0/collision_layer = 3
+physics_layer_0/collision_layer = 7
 sources/0 = SubResource("TileSetAtlasSource_832r2")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bwse6"]
@@ -142,7 +142,7 @@ tile_map_data = PackedByteArray("AAAAAAUAAAABAAAAAAAAAAYAAAADAAIAAAAAAAcAAAADAAI
 tile_set = SubResource("TileSet_832r2")
 
 [node name="WallCollisions" type="StaticBody2D" parent="." unique_id=797462762]
-collision_layer = 3
+collision_layer = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallCollisions" unique_id=587640305]
 position = Vector2(64, 192)
@@ -184,7 +184,7 @@ rotation = 6.2831855
 shape = SubResource("CircleShape2D_awwja")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=844087458]
-wait_time = 5.0
+wait_time = 3.0
 one_shot = true
 
 [connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]

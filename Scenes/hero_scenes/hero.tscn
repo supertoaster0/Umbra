@@ -3,14 +3,17 @@
 [ext_resource type="Script" uid="uid://blts6wbqkmqm1" path="res://Scenes/hero_scenes/hero.gd" id="1_0gwp5"]
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="2_pkwdm"]
 [ext_resource type="Texture2D" uid="uid://cp4hakcax3qsi" path="res://Assets/hero_assets/player_BACK_IDLE.png" id="3_q4w8u"]
+[ext_resource type="Shader" uid="uid://cy4cskqf6bb1m" path="res://Scenes/hero_scenes/hero.gdshader" id="3_wjmny"]
 [ext_resource type="Texture2D" uid="uid://d2kjoon3vghys" path="res://Assets/hero_assets/player_WALK_BACK.png" id="4_wjmny"]
 [ext_resource type="Texture2D" uid="uid://c8mjgnhlwmrbl" path="res://Assets/hero_assets/player_FRONT_IDLE.png" id="5_hcc15"]
 [ext_resource type="Texture2D" uid="uid://crt5loyyknhfk" path="res://Assets/hero_assets/player_WALK_FRONT.png" id="6_xixaj"]
 [ext_resource type="Texture2D" uid="uid://btb1l2s5kl5xq" path="res://Assets/hero_assets/player_SIDE_IDLE.png" id="7_8wy8n"]
 [ext_resource type="Texture2D" uid="uid://b6w5istank82n" path="res://Assets/hero_assets/player_WALK_SIDE.png" id="8_dl88j"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sde85"]
-light_mode = 1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wjmny"]
+shader = ExtResource("3_wjmny")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4w8u"]
 atlas = ExtResource("5_hcc15")
@@ -238,6 +241,43 @@ height = 150
 fill = 1
 fill_from = Vector2(0.49609375, 0.49609375)
 
+[sub_resource type="Animation" id="Animation_q4w8u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wjmny"]
+resource_name = "flash"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hcc15"]
+_data = {
+&"RESET": SubResource("Animation_q4w8u"),
+&"flash": SubResource("Animation_wjmny")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sde85"]
 size = Vector2(20, 52)
 
@@ -253,7 +293,7 @@ texture = ExtResource("2_pkwdm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=21871704]
 light_mask = 2
-material = SubResource("CanvasItemMaterial_sde85")
+material = SubResource("ShaderMaterial_wjmny")
 position = Vector2(0, -22)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_qekre")
@@ -265,6 +305,10 @@ position = Vector2(0, 1.5)
 scale = Vector2(0.5, 0.5)
 energy = 1.5
 texture = SubResource("GradientTexture2D_qekre")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1296372608]
+libraries/ = SubResource("AnimationLibrary_hcc15")
+autoplay = &"RESET"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726647546]
 shape = SubResource("RectangleShape2D_sde85")

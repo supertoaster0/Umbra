@@ -1,10 +1,14 @@
 extends Enemy
 
+const SPEED = 100
 var sine_timer := 0.0
 var finish_appear_anim = false
+var direction = 0
+var state = "idle"
 
 func _ready() -> void:
 	health = 3
+	knockback_magnitude = 500
 	$CollisionShape2D.disabled = true
 	var tween = get_tree().create_tween()
 	$AnimatedSprite2D.position.y = -position.y - 120
@@ -21,9 +25,36 @@ func _process(delta: float) -> void:
 
 func lose_health(damage):
 	super(damage)
+	state = "hurt"
 	$AnimatedSprite2D/AnimationPlayer.play("flicker")
+	$HurtTimer.start()
+
+func _physics_process(delta: float) -> void:
+	if state == "move":
+		look_at_player()
+			
+		var delta_x = cos(deg_to_rad(direction))
+		var delta_y = sin(deg_to_rad(direction))
+		
+		linear_velocity = Vector2(delta_x * SPEED, delta_y * SPEED)
+
+func look_at_player():
+	direction = atan2((position.y - Player.position.y), (position.x - Player.position.x))
+	direction = 180 + round((direction * 180/PI))
 
 
 func _on_init_timer_timeout() -> void:
 	finish_appear_anim = true
 	$CollisionShape2D.disabled = false
+	state = "move"
+
+
+func _on_hurt_timer_timeout() -> void:
+	state = "move"
+
+
+func _on_player_collider_body_entered(body: Node2D) -> void:
+	if body is Player:
+		look_towards(to_global(body.position))
+		body.velocity = Vector2(cos(deg_to_rad(angle)) * 800, sin(deg_to_rad(angle)) * 800)
+		body.lose_health(1)

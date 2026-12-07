@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var Player : CharacterBody2D
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
 var placement := Vector2.ZERO
 var is_locked = false
@@ -18,7 +19,7 @@ func _ready() -> void:
 	refresh_doors()
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
-	if body.name == "Hero" and not spawned_enemies:
+	if body is Player and not spawned_enemies:
 		is_locked = true
 		refresh_doors()
 		$SpawnTimer.start()
@@ -47,6 +48,7 @@ func spawm_wisp():
 	var enemy = wisp.instantiate()
 	enemy.position.x = position.x + randi_range(200, 830)
 	enemy.position.y = position.y + randi_range(200, 700)
+	enemy.Player = Player
 	add_child(enemy)
 
 func _on_spawn_timer_timeout() -> void:
