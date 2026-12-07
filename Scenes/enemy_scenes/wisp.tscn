@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://colwfnqbuar5x"]
+
+[ext_resource type="Script" uid="uid://ejqslmi1w0cu" path="res://Scenes/enemy_scenes/wisp.gd" id="1_la1ah"]
+[ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_sjxd2"]
+[ext_resource type="Texture2D" uid="uid://2qjlln33m0ay" path="res://Assets/hazard_assets/whisp.png" id="2_la1ah"]
+[ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="3_mk7gd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_la1ah"]
+resource_local_to_scene = true
+shader = ExtResource("3_mk7gd")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mk7gd"]
+atlas = ExtResource("2_la1ah")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6cyt"]
+atlas = ExtResource("2_la1ah")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc7bc"]
+atlas = ExtResource("2_la1ah")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_awwja"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mk7gd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6cyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc7bc")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 2.0
+}]
+
+[sub_resource type="Curve" id="Curve_3c16j"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7396695, 0.7058824), -0.9592516, -0.9592516, 0, 0, Vector2(0.9710745, 0.17647052), -2.4522984, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_awwja"]
+offsets = PackedFloat32Array(0, 0.8743842)
+colors = PackedColorArray(0.05882353, 0.6862745, 0.8627451, 1, 0.79, 0.79, 0.79, 0.7058824)
+
+[sub_resource type="Animation" id="Animation_v6cyt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_mk7gd"]
+resource_name = "flicker"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v6cyt"]
+_data = {
+&"RESET": SubResource("Animation_v6cyt"),
+&"flicker": SubResource("Animation_mk7gd")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
+radius = 26.076809
+
+[node name="Wisp" type="RigidBody2D" unique_id=1495811398]
+collision_layer = 2
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_la1ah")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2085469006]
+modulate = Color(1, 1, 1, 0.5294118)
+texture_filter = 1
+position = Vector2(0, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("1_sjxd2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574462982]
+material = SubResource("ShaderMaterial_la1ah")
+position = Vector2(0, -14)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_awwja")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.6114676
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=923079081]
+position = Vector2(0, 10)
+scale = Vector2(0.5, 0.5)
+lifetime = 0.4
+emission_shape = 1
+emission_sphere_radius = 19.29
+gravity = Vector2(0, -700)
+scale_amount_min = 4.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_3c16j")
+color = Color(0.36862746, 0.8901961, 1, 1)
+color_ramp = SubResource("Gradient_awwja")
+hue_variation_min = -0.12
+hue_variation_max = 0.28
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=842241493]
+libraries/ = SubResource("AnimationLibrary_v6cyt")
+autoplay = &"RESET"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675803013]
+shape = SubResource("CircleShape2D_awwja")
+
+[node name="InitTimer" type="Timer" parent="." unique_id=1452772445]
+wait_time = 0.6
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]

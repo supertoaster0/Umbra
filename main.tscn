@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b44hh2uesqw6y" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cpbqnylnlwrby" path="res://Scenes/hero_scenes/hero.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b3u2tonf3c2jr" path="res://Scenes/ui_scenes/ui.tscn" id="4_1bvp3"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qekre"]
 light_mode = 1
@@ -14,7 +15,8 @@ glow_intensity = 1.17
 glow_bloom = 0.24
 glow_blend_mode = 0
 
-[node name="Main" type="Node" unique_id=1794512718]
+[node name="Main" type="Node2D" unique_id=844114508]
+y_sort_enabled = true
 script = ExtResource("1_h2yge")
 
 [node name="Hero" parent="." unique_id=949736591 instance=ExtResource("2_0xm2m")]
@@ -31,3 +33,5 @@ color = Color(0.3723, 0.388365, 0.51, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1846451941]
 environment = SubResource("Environment_qekre")
+
+[node name="UI" parent="." unique_id=1278917781 instance=ExtResource("4_1bvp3")]

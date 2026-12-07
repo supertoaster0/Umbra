@@ -9,50 +9,62 @@ var direction = Vector2(0, 1)
 var combo_meter = 0
 var can_slash = true
 var can_combo = false
+var can_move = false
 
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-
+func _ready() -> void:
+	$CollisionShape2D.disabled = true
+	var tween = get_tree().create_tween()
+	$AnimatedSprite2D.position.y = -position.y - 120
+	tween.tween_property($AnimatedSprite2D, "position", Vector2(0, -22.0), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var shadowtween = get_tree().create_tween()
+	$Shadow.scale = Vector2(0.1, 0.1)
+	shadowtween.tween_property($Shadow, "scale", Vector2(3, 3), 0.6).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
+	
+	
 func _physics_process(delta: float) -> void:
-	var input = Input.get_vector("left", "right", "up", "down").normalized()
-	velocity += input * SPEED
-	if Input.is_action_just_pressed("left"):
-		anim_sprite.play("side_walk")
-		anim_sprite.flip_h = true
-		direction.x = -1
-		if abs(input.y) == 0:
-			direction.y = 0
-	if Input.is_action_just_pressed("right"):
-		anim_sprite.play("side_walk")
-		anim_sprite.flip_h = false
-		direction.x = 1
-		if abs(input.y) == 0:
-			direction.y = 0
-	if Input.is_action_just_pressed("up"):
-		anim_sprite.play("front_walk")
-		direction.y = -1
-		if abs(input.x) == 0:
-			direction.x = 0
-	if Input.is_action_just_pressed("down"):
-		anim_sprite.play("back_walk")
-		direction.y = 1
-		if abs(input.x) == 0:
-			direction.x = 0
-			
-	if not input:
-		if direction.y == -1:
-			anim_sprite.play("front_idle")
-		elif direction.y == 1:
-			anim_sprite.play("back_idle")
-		elif direction.x == -1 or direction.x == 1:
-			anim_sprite.play("side_idle")
+	if can_move:
+		var input = Input.get_vector("left", "right", "up", "down").normalized()
+		velocity += input * SPEED
+		if Input.is_action_just_pressed("left"):
+			anim_sprite.play("side_walk")
+			anim_sprite.flip_h = true
+			direction.x = -1
+			if abs(input.y) == 0:
+				direction.y = 0
+		if Input.is_action_just_pressed("right"):
+			anim_sprite.play("side_walk")
+			anim_sprite.flip_h = false
+			direction.x = 1
+			if abs(input.y) == 0:
+				direction.y = 0
+		if Input.is_action_just_pressed("up"):
+			anim_sprite.play("front_walk")
+			direction.y = -1
+			if abs(input.x) == 0:
+				direction.x = 0
+		if Input.is_action_just_pressed("down"):
+			anim_sprite.play("back_walk")
+			direction.y = 1
+			if abs(input.x) == 0:
+				direction.x = 0
+				
+		if not input:
+			if direction.y == -1:
+				anim_sprite.play("front_idle")
+			elif direction.y == 1:
+				anim_sprite.play("back_idle")
+			elif direction.x == -1 or direction.x == 1:
+				anim_sprite.play("side_idle")
 
-	velocity *= FRICTION
-	if Input.is_action_just_pressed("attack") and can_slash:
-		slash(direction)
-	move_and_slide()
+		velocity *= FRICTION
+		if Input.is_action_just_pressed("attack") and can_slash:
+			slash(direction)
+		move_and_slide()
 
 func slash(direction):
+	print(direction)
 	if combo_meter < 3:
 		combo_meter += 1
 	else:
@@ -78,3 +90,8 @@ func _on_attack_timer_timeout() -> void:
 func _on_combo_timer_timeout() -> void:
 	can_combo = false
 	combo_meter = 0
+
+
+func _on_fall_timer_timeout() -> void:
+	$CollisionShape2D.disabled = false
+	can_move = true

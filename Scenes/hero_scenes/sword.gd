@@ -27,7 +27,12 @@ func _ready() -> void:
 		z_index = -1
 	else:
 		z_index = 1
-	print(dir)
 
 func _on_life_timer_timeout() -> void:
 	queue_free()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	print(body.name)
+	if body is Enemy:
+		body.lose_health(1)
