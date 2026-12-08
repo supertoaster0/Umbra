@@ -39,3 +39,7 @@ func _process(delta: float) -> void:
 		current_room.y += 1
 	Camera.position.x = current_room.x * 1024 + 512.0
 	Camera.position.y = current_room.y * 896 + 448.0
+
+
+func _on_music_finished() -> void:
+	$music.play()

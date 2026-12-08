@@ -41,6 +41,10 @@ func _on_body_entered(body: Node2D) -> void:
 		print(angle)
 		body.linear_velocity = Vector2(cos(deg_to_rad(angle)) * body.knockback_magnitude, sin(deg_to_rad(angle)) * body.knockback_magnitude)
 		body.lose_health(1)
+		if body.health <= 0:
+			$killsfx.play()
+		else:
+			$hitsfx.play()
 
 func look_towards(pos):
 	angle = atan2((to_global(position).y - pos.y), (to_global(position).x - pos.x))
