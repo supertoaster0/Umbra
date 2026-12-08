@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2lbhc66kmjs0"
-path="res://.godot/imported/black_tile.png-7f34ee372558cfae7486e72bab10ee95.ctex"
+uid="uid://dk2f31i2bkxpy"
+path="res://.godot/imported/Dungeon_3_Tileset.png-c85df2579f19fbc114e16e1e538aefe1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hazard_assets/black_tile.png"
-dest_files=["res://.godot/imported/black_tile.png-7f34ee372558cfae7486e72bab10ee95.ctex"]
+source_file="res://Assets/tile_assets/Dungeon_3_Tileset.png"
+dest_files=["res://.godot/imported/Dungeon_3_Tileset.png-c85df2579f19fbc114e16e1e538aefe1.ctex"]
 
 [params]
 

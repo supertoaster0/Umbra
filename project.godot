@@ -22,7 +22,7 @@ SfxManager="*uid://ymqetcot0j13"
 
 [display]
 
-window/size/viewport_width=1024
+window/size/viewport_width=960
 window/size/viewport_height=896
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
