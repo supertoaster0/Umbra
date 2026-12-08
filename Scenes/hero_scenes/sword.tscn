@@ -4,10 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://ctwbn205k5hy3" path="res://Assets/hero_assets/sword_assets/swordslash2.png" id="2_m2o3s"]
 [ext_resource type="Texture2D" uid="uid://drcubibkrwgee" path="res://Assets/hero_assets/sword_assets/swordslash1.png" id="3_7kafj"]
 [ext_resource type="Texture2D" uid="uid://dhud7yiqvbv14" path="res://Assets/hero_assets/sword_assets/swordattack.png" id="4_lott0"]
-[ext_resource type="AudioStream" uid="uid://loknv6r4go3f" path="res://Assets/audio/FastProjectile8.wav" id="5_7kafj"]
-[ext_resource type="AudioStream" uid="uid://cucpunltnqyr" path="res://Assets/audio/Hit12.wav" id="6_chsc8"]
-[ext_resource type="AudioStream" uid="uid://cx3g1nk5ylh15" path="res://Assets/audio/SwordSwing5.wav" id="6_lott0"]
-[ext_resource type="AudioStream" uid="uid://bvd3av80h37tm" path="res://Assets/audio/Hit13.wav" id="7_keuvm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a7jxv"]
 atlas = ExtResource("2_m2o3s")
@@ -170,22 +166,6 @@ shape = SubResource("CircleShape2D_awwja")
 [node name="LifeTimer" type="Timer" parent="." unique_id=87830118]
 wait_time = 0.35
 autostart = true
-
-[node name="slashsfx" type="AudioStreamPlayer" parent="." unique_id=1470351844]
-stream = ExtResource("5_7kafj")
-volume_db = -5.379
-
-[node name="hitsfx" type="AudioStreamPlayer" parent="." unique_id=503399433]
-stream = ExtResource("6_chsc8")
-volume_db = 4.483
-pitch_scale = 1.79
-
-[node name="killsfx" type="AudioStreamPlayer" parent="." unique_id=370694199]
-stream = ExtResource("7_keuvm")
-volume_db = 5.38
-
-[node name="attacksfx" type="AudioStreamPlayer" parent="." unique_id=707997259]
-stream = ExtResource("6_lott0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

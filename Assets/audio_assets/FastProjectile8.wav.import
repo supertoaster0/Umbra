@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://loknv6r4go3f"
-path="res://.godot/imported/FastProjectile8.wav-a8fb4ba068560aa58b6ad0e9b68887bb.sample"
+path="res://.godot/imported/FastProjectile8.wav-46222a2f3647e54f20efc9d8499208f0.sample"
 
 [deps]
 
-source_file="res://Assets/audio/FastProjectile8.wav"
-dest_files=["res://.godot/imported/FastProjectile8.wav-a8fb4ba068560aa58b6ad0e9b68887bb.sample"]
+source_file="res://Assets/audio_assets/FastProjectile8.wav"
+dest_files=["res://.godot/imported/FastProjectile8.wav-46222a2f3647e54f20efc9d8499208f0.sample"]
 
 [params]
 

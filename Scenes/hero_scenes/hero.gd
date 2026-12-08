@@ -98,6 +98,7 @@ func _on_fall_timer_timeout() -> void:
 	can_move = true
 
 func lose_health(damage):
+	SfxManager.play_sound("hurt")
 	$AnimatedSprite2D/AnimationPlayer.play("flash")
 	GAME.HEALTH -= damage
 	if GAME.HEALTH <= 0:

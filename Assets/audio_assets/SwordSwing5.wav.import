@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cx3g1nk5ylh15"
-path="res://.godot/imported/SwordSwing5.wav-fca31cad3c49e20fdc10a71babf4aca0.sample"
+path="res://.godot/imported/SwordSwing5.wav-9d36e0de2a9b013629adb05e8a888b8e.sample"
 
 [deps]
 
-source_file="res://Assets/audio/SwordSwing5.wav"
-dest_files=["res://.godot/imported/SwordSwing5.wav-fca31cad3c49e20fdc10a71babf4aca0.sample"]
+source_file="res://Assets/audio_assets/SwordSwing5.wav"
+dest_files=["res://.godot/imported/SwordSwing5.wav-9d36e0de2a9b013629adb05e8a888b8e.sample"]
 
 [params]
 

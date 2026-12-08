@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ymqetcot0j13"]
+
+[ext_resource type="Script" uid="uid://dd2xy1log7xeq" path="res://Scenes/sfx_manager.gd" id="1_qhui8"]
+[ext_resource type="AudioStream" uid="uid://loknv6r4go3f" path="res://Assets/audio_assets/FastProjectile8.wav" id="2_roany"]
+[ext_resource type="AudioStream" uid="uid://cx3g1nk5ylh15" path="res://Assets/audio_assets/SwordSwing5.wav" id="3_eh660"]
+[ext_resource type="AudioStream" uid="uid://cucpunltnqyr" path="res://Assets/audio_assets/Hit12.wav" id="4_qmvic"]
+[ext_resource type="AudioStream" uid="uid://bvd3av80h37tm" path="res://Assets/audio_assets/Hit13.wav" id="5_8sxov"]
+[ext_resource type="AudioStream" uid="uid://dbadj6vtailck" path="res://Assets/audio_assets/hurt1_sfx.wav" id="6_eh660"]
+
+[node name="SfxManager" type="Node" unique_id=910832762]
+script = ExtResource("1_qhui8")
+
+[node name="Slash" type="AudioStreamPlayer" parent="." unique_id=977084663]
+stream = ExtResource("2_roany")
+
+[node name="Strike" type="AudioStreamPlayer" parent="." unique_id=1198605423]
+stream = ExtResource("3_eh660")
+
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=1538241993]
+stream = ExtResource("4_qmvic")
+
+[node name="Kill" type="AudioStreamPlayer" parent="." unique_id=1432689722]
+stream = ExtResource("5_8sxov")
+
+[node name="Hurt" type="AudioStreamPlayer" parent="." unique_id=1973505472]
+stream = ExtResource("6_eh660")

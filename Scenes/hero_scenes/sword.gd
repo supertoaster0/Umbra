@@ -9,17 +9,15 @@ func _ready() -> void:
 		1:
 			$AnimatedSprite2D.play("slash1")
 			rotation_degrees = rad_to_deg(direction.angle()) - 45
-			$slashsfx.pitch_scale = randf_range(0.7, 1.0)
-			$slashsfx.play()
+			SfxManager.play_sound("slash")
 		2:
-			$slashsfx.pitch_scale = randf_range(0.7, 1.0)
-			$slashsfx.play()
 			$AnimatedSprite2D.play("slash2")
 			rotation_degrees = rad_to_deg(direction.angle()) - 135
+			SfxManager.play_sound("slash")
 		3:
 			$AnimatedSprite2D.play("strike")
 			rotation_degrees = rad_to_deg(direction.angle()) - 90
-			$attacksfx.play()
+			SfxManager.play_sound("strike")
 			
 	#$AnimatedSprite2D.rotation_degrees = 45
 	var dir = posmod((round(rotation_degrees)), 360)
@@ -33,18 +31,10 @@ func _on_life_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body.name)
 	if body is Enemy:
-		print(to_global(body.position))
-		print(to_global(position))
 		look_towards(to_global(body.position))
-		print(angle)
 		body.linear_velocity = Vector2(cos(deg_to_rad(angle)) * body.knockback_magnitude, sin(deg_to_rad(angle)) * body.knockback_magnitude)
 		body.lose_health(1)
-		if body.health <= 0:
-			$killsfx.play()
-		else:
-			$hitsfx.play()
 
 func look_towards(pos):
 	angle = atan2((to_global(position).y - pos.y), (to_global(position).x - pos.x))
