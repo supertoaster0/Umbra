@@ -33,7 +33,7 @@ script = ExtResource("1_2legv")
 [node name="HEALTHBAR" type="ProgressBar" parent="." unique_id=540098658]
 offset_left = 11.0
 offset_top = 11.0
-offset_right = 622.0
+offset_right = 580.0
 offset_bottom = 49.0
 theme_override_styles/background = SubResource("StyleBoxFlat_3c16j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_awwja")
@@ -59,7 +59,7 @@ text = "HEALTH 10/10"
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -392.0
+offset_left = -369.0
 offset_top = 11.0
 offset_right = -11.0
 offset_bottom = 49.0
