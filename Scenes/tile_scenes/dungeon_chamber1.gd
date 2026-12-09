@@ -16,9 +16,13 @@ var possible_doors = {
 var enemy_choices = [
 	"golem", "wisp", "wisp", "golem", "wisp"
 ]
+var total_of_enemies = 3
 var amount_of_enemies = 0
 var total_of_enemies = 3
 var killed_enemies = 0
+var enemy_list = [
+	"golem", "golem", "wisp"
+]
 
 func _ready() -> void:
 	enemy_choices.shuffle()
@@ -27,6 +31,7 @@ func _ready() -> void:
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player and not spawned_enemies:
+		SfxManager.play_sound("lock")
 		is_locked = true
 		refresh_doors()
 		$SpawnTimer.start()
@@ -68,10 +73,11 @@ func refresh_doors():
 		$SouthDoor.hide()
 		$EastDoor.hide()
 		$WestDoor.hide()
-		$WallCollisions/NorthCollider.disabled = false
-		$WallCollisions/SouthCollider.disabled = false
-		$WallCollisions/WestCollider.disabled = false
-		$WallCollisions/EastCollider.disabled = false
+		$WallCollisions/NorthCollider.set_deferred("disabled", false)
+		$WallCollisions/SouthCollider.set_deferred("disabled", false)
+		$WallCollisions/WestCollider.set_deferred("disabled", false)
+		$WallCollisions/EastCollider.set_deferred("disabled", false)
+		
 
 func spawn_wisp():
 	var enemy = wisp.instantiate()
@@ -92,6 +98,9 @@ func _on_spawn_timer_timeout() -> void:
 	if enemy_choices[amount_of_enemies - 1] == "wisp":
 		spawn_wisp()
 	elif enemy_choices[amount_of_enemies - 1] == "golem":
+	if enemy_list[amount_of_enemies - 1] == "wisp":
+		spawn_wisp()
+	elif enemy_list[amount_of_enemies - 1] == "golem":
 		spawn_golem()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.start()
@@ -100,4 +109,5 @@ func enemy_died(amount):
 	killed_enemies += 1
 	if killed_enemies >= total_of_enemies:
 		is_locked = false
+		SfxManager.play_sound("lock")
 		refresh_doors()

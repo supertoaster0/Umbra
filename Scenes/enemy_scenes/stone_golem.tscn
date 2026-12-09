@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" path="res://Assets/hazard_assets/stonegolem_IDLE.png" id="2_ng3g2"]
 [ext_resource type="Texture2D" path="res://Assets/hazard_assets/stonegolem.png" id="3_g2dhe"]
 [ext_resource type="Texture2D" path="res://Assets/hazard_assets/stonegolem_STOMP.png" id="4_fl745"]
+[ext_resource type="Script" uid="uid://clft61qhcknxr" path="res://Scenes/enemy_scenes/stone_golem.gd" id="1_g2dhe"]
+[ext_resource type="Texture2D" uid="uid://dn5t35nkgmune" path="res://Assets/hazard_assets/stonegolem_IDLE.png" id="2_ng3g2"]
+[ext_resource type="Texture2D" uid="uid://0jqwsxuplp6h" path="res://Assets/hazard_assets/stonegolem.png" id="3_g2dhe"]
+[ext_resource type="Texture2D" uid="uid://d27fe718flq3h" path="res://Assets/hazard_assets/stonegolem_STOMP.png" id="4_fl745"]
 
 [sub_resource type="Shader" id="Shader_ng3g2"]
 code = "shader_type canvas_item;

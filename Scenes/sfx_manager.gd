@@ -13,3 +13,5 @@ func play_sound(sound : String):
 			$Kill.play()
 		"HURT":
 			$Hurt.play()
+		"LOCK":
+			$Lock.play()

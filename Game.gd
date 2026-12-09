@@ -11,5 +11,5 @@ func reset():
 
 func gain_mana(amount : int):
 	MANA += amount
-	if amount >= MAX_MANA:
+	if MANA >= MAX_MANA:
 		MANA = MAX_MANA

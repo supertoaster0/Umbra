@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://cucpunltnqyr" path="res://Assets/audio_assets/Hit12.wav" id="4_qmvic"]
 [ext_resource type="AudioStream" uid="uid://bvd3av80h37tm" path="res://Assets/audio_assets/Hit13.wav" id="5_8sxov"]
 [ext_resource type="AudioStream" uid="uid://dbadj6vtailck" path="res://Assets/audio_assets/hurt1_sfx.wav" id="6_eh660"]
+[ext_resource type="AudioStream" uid="uid://b8stslmm08q6w" path="res://Assets/audio_assets/lock.wav" id="7_qmvic"]
 
 [node name="SfxManager" type="Node" unique_id=910832762]
 script = ExtResource("1_qhui8")
@@ -30,3 +31,6 @@ volume_db = 4.0
 
 [node name="Hurt" type="AudioStreamPlayer" parent="." unique_id=1973505472]
 stream = ExtResource("6_eh660")
+
+[node name="Lock" type="AudioStreamPlayer" parent="." unique_id=812872757]
+stream = ExtResource("7_qmvic")
