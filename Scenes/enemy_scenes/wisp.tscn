@@ -69,6 +69,42 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_mk7gd"]
 resource_name = "flicker"
@@ -85,6 +121,42 @@ tracks/0/keys = {
 "update": 1,
 "values": [1.0, 0.0, 1.0, 0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v6cyt"]
 _data = {
@@ -96,6 +168,9 @@ _data = {
 radius = 26.076809
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3c16j"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qekre"]
+light_mode = 1
 
 [node name="Wisp" type="RigidBody2D" unique_id=1495811398]
 collision_layer = 2
@@ -120,9 +195,10 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.5579072
+frame_progress = 0.16394852
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=923079081]
+visible = false
 position = Vector2(0, 10)
 scale = Vector2(0.5, 0.5)
 lifetime = 0.4
@@ -157,6 +233,21 @@ one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=862122756]
 shape = SubResource("CircleShape2D_3c16j")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=833246879]
+material = SubResource("CanvasItemMaterial_qekre")
+lifetime = 0.21000000000000002
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 102.8
+initial_velocity_max = 532.71
+angular_velocity_min = -363.36
+angular_velocity_max = 524.86
+scale_amount_min = 3.0
+scale_amount_max = 10.35
+color = Color(1, 1, 1, 0)
 
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
