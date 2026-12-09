@@ -1,6 +1,6 @@
 extends Enemy
 
-const SPEED = 100
+const SPEED = 230
 var sine_timer := 0.0
 var finish_appear_anim = false
 var direction = 0

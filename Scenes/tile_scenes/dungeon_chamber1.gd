@@ -2,6 +2,7 @@ extends Node2D
 
 @export var Player : CharacterBody2D
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
+var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 var placement := Vector2.ZERO
 var is_locked = false
 var enemies_beaten = false
@@ -12,9 +13,12 @@ var possible_doors = {
 	"east" : false,
 	"west" : false,
 }
-var total_of_enemies = randi_range(1, 2)
+var total_of_enemies = 3
 var amount_of_enemies = 0
 var killed_enemies = 0
+var enemy_list = [
+	"golem", "golem", "wisp"
+]
 
 func _ready() -> void:
 	get_neighbors()
@@ -22,6 +26,7 @@ func _ready() -> void:
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player and not spawned_enemies:
+		SfxManager.play_sound("lock")
 		is_locked = true
 		refresh_doors()
 		$SpawnTimer.start()
@@ -63,10 +68,11 @@ func refresh_doors():
 		$SouthDoor.hide()
 		$EastDoor.hide()
 		$WestDoor.hide()
-		$WallCollisions/NorthCollider.disabled = false
-		$WallCollisions/SouthCollider.disabled = false
-		$WallCollisions/WestCollider.disabled = false
-		$WallCollisions/EastCollider.disabled = false
+		$WallCollisions/NorthCollider.set_deferred("disabled", false)
+		$WallCollisions/SouthCollider.set_deferred("disabled", false)
+		$WallCollisions/WestCollider.set_deferred("disabled", false)
+		$WallCollisions/EastCollider.set_deferred("disabled", false)
+		
 
 func spawn_wisp():
 	var enemy = wisp.instantiate()
@@ -75,9 +81,19 @@ func spawn_wisp():
 	enemy.Player = Player
 	add_child(enemy)
 
+func spawn_golem():
+	var enemy = golem.instantiate()
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
+	enemy.Player = Player
+	add_child(enemy)
+
 func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
-	spawn_wisp()
+	if enemy_list[amount_of_enemies - 1] == "wisp":
+		spawn_wisp()
+	elif enemy_list[amount_of_enemies - 1] == "golem":
+		spawn_golem()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.start()
 
@@ -85,4 +101,5 @@ func enemy_died(amount):
 	killed_enemies += 1
 	if killed_enemies >= total_of_enemies:
 		is_locked = false
+		SfxManager.play_sound("lock")
 		refresh_doors()
