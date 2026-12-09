@@ -2,6 +2,7 @@ extends Node2D
 
 @export var Player : CharacterBody2D
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
+var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 var placement := Vector2.ZERO
 var is_locked = false
 var enemies_beaten = false
@@ -12,11 +13,15 @@ var possible_doors = {
 	"east" : false,
 	"west" : false,
 }
-var total_of_enemies = randi_range(1, 2)
+var enemy_choices = [
+	"golem", "wisp", "wisp", "golem", "wisp"
+]
 var amount_of_enemies = 0
+var total_of_enemies = 3
 var killed_enemies = 0
 
 func _ready() -> void:
+	enemy_choices.shuffle()
 	get_neighbors()
 	refresh_doors()
 
@@ -75,9 +80,19 @@ func spawn_wisp():
 	enemy.Player = Player
 	add_child(enemy)
 
+func spawn_golem():
+	var enemy = golem.instantiate()
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
+	enemy.Player = Player
+	add_child(enemy)
+
 func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
-	spawn_wisp()
+	if enemy_choices[amount_of_enemies - 1] == "wisp":
+		spawn_wisp()
+	elif enemy_choices[amount_of_enemies - 1] == "golem":
+		spawn_golem()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.start()
 
