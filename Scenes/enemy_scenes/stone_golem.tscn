@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bqp6qwhxly5q3"]
+[gd_scene format=3 uid="uid://8m7dkxtyfmvr"]
 
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_58qc0"]
 [ext_resource type="Script" uid="uid://clft61qhcknxr" path="res://Scenes/enemy_scenes/stone_golem.gd" id="1_g2dhe"]
@@ -218,6 +218,30 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_fl745"]
 resource_name = "flash"
@@ -234,6 +258,30 @@ tracks/0/keys = {
 "update": 0,
 "values": [1.0, 0.0, 1.0, 0.0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_koh0x"]
 _data = {
@@ -243,6 +291,9 @@ _data = {
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
 radius = 52.009613
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ng3g2"]
+light_mode = 1
 
 [node name="StoneGolem" type="RigidBody2D" unique_id=1909645431]
 collision_layer = 2
@@ -284,6 +335,22 @@ autostart = true
 [node name="HurtTimer" type="Timer" parent="." unique_id=1882527015]
 wait_time = 0.5
 one_shot = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1032178412]
+material = SubResource("CanvasItemMaterial_ng3g2")
+emitting = false
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 102.8
+initial_velocity_max = 532.71
+angular_velocity_min = -363.36
+angular_velocity_max = 524.86
+scale_amount_min = 3.0
+scale_amount_max = 10.35
+color = Color(1, 1, 1, 0)
 
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
