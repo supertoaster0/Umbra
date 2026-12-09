@@ -46,26 +46,32 @@ func get_neighbors():
 
 func refresh_doors():
 	if not is_locked:
-		$"OPEN DUNGEON".collision_enabled = false
 		if possible_doors["east"]:
 			$EastDoor.show()
+			$WallCollisions/EastCollider.disabled = true
 		if possible_doors["west"]:
 			$WestDoor.show()
+			$WallCollisions/WestCollider.disabled = true
 		if possible_doors["north"]:
 			$NorthDoor.show()
+			$WallCollisions/NorthCollider.disabled = true
 		if possible_doors["south"]:
 			$SouthDoor.show()
+			$WallCollisions/SouthCollider.disabled = true
 	else:
-		$"OPEN DUNGEON".collision_enabled = true
 		$NorthDoor.hide()
 		$SouthDoor.hide()
 		$EastDoor.hide()
 		$WestDoor.hide()
+		$WallCollisions/NorthCollider.disabled = false
+		$WallCollisions/SouthCollider.disabled = false
+		$WallCollisions/WestCollider.disabled = false
+		$WallCollisions/EastCollider.disabled = false
 
 func spawn_wisp():
 	var enemy = wisp.instantiate()
-	enemy.position.x = randi_range(200, 830)
-	enemy.position.y = randi_range(200, 700)
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
 	enemy.Player = Player
 	add_child(enemy)
 

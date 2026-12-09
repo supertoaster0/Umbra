@@ -2,7 +2,7 @@ extends Node
 
 @onready var Player: CharacterBody2D = $Hero
 @onready var Camera: Camera2D = $Camera2D
-var dungeonchamber = preload("res://Scenes/tile_scenes/dungeon_chamber.tscn")
+var dungeonchamber = preload("res://Scenes/tile_scenes/dungeon_chamber1.tscn")
 var current_room = Vector2.ZERO
 const GRID = [
 	".......",
@@ -24,7 +24,7 @@ func generate_rooms(base, height):
 			if GRID[i][j] == "#" or GRID[i][j] == "x":
 				var room = dungeonchamber.instantiate()
 				room.position.x = (j - 3) * 960
-				room.position.y = (i - 3) * 768
+				room.position.y = (i - 3) * 960
 				room.placement = Vector2(j, i)
 				room.Player = Player
 				add_child(room)
@@ -34,12 +34,12 @@ func _process(delta: float) -> void:
 		current_room.x -= 1
 	if Player.position.x > current_room.x * 960 + 960:
 		current_room.x += 1
-	if Player.position.y < current_room.y * 768:
+	if Player.position.y < current_room.y * 960:
 		current_room.y -= 1
-	if Player.position.y > current_room.y * 768 + 768:
+	if Player.position.y > current_room.y * 960 + 960:
 		current_room.y += 1
 	Camera.position.x = current_room.x * 960 + 480.0
-	Camera.position.y = current_room.y * 768 + 384.0
+	Camera.position.y = current_room.y * 960 + 480.0
 
 
 func _on_music_finished() -> void:
