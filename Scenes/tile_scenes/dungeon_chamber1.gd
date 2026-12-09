@@ -18,11 +18,7 @@ var enemy_choices = [
 ]
 var total_of_enemies = 3
 var amount_of_enemies = 0
-var total_of_enemies = 3
 var killed_enemies = 0
-var enemy_list = [
-	"golem", "golem", "wisp"
-]
 
 func _ready() -> void:
 	enemy_choices.shuffle()
@@ -97,10 +93,9 @@ func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
 	if enemy_choices[amount_of_enemies - 1] == "wisp":
 		spawn_wisp()
-	elif enemy_choices[amount_of_enemies - 1] == "golem":
-	if enemy_list[amount_of_enemies - 1] == "wisp":
+	if enemy_choices[amount_of_enemies - 1] == "wisp":
 		spawn_wisp()
-	elif enemy_list[amount_of_enemies - 1] == "golem":
+	elif enemy_choices[amount_of_enemies - 1] == "golem":
 		spawn_golem()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.start()

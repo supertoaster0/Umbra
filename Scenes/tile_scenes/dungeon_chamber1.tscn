@@ -68,10 +68,10 @@ func refresh_doors():
 		$SouthDoor.hide()
 		$EastDoor.hide()
 		$WestDoor.hide()
-		$WallCollisions/NorthCollider.disabled = false
-		$WallCollisions/SouthCollider.disabled = false
-		$WallCollisions/WestCollider.disabled = false
-		$WallCollisions/EastCollider.disabled = false
+		$WallCollisions/NorthCollider.set_deferred(\"disabled\", true)
+		$WallCollisions/SouthCollider.set_deferred(\"disabled\", true)
+		$WallCollisions/WestCollider.set_deferred(\"disabled\", true)
+		$WallCollisions/EastCollider.set_deferred(\"disabled\", true)
 
 func spawn_wisp():
 	var enemy = wisp.instantiate()
