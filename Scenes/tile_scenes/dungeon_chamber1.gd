@@ -53,16 +53,16 @@ func refresh_doors():
 	if not is_locked:
 		if possible_doors["east"]:
 			$EastDoor.show()
-			$WallCollisions/EastCollider.disabled = true
+			$WallCollisions/EastCollider.set_deferred("disabled", true)
 		if possible_doors["west"]:
 			$WestDoor.show()
-			$WallCollisions/WestCollider.disabled = true
+			$WallCollisions/WestCollider.set_deferred("disabled", true)
 		if possible_doors["north"]:
 			$NorthDoor.show()
-			$WallCollisions/NorthCollider.disabled = true
+			$WallCollisions/NorthCollider.set_deferred("disabled", true)
 		if possible_doors["south"]:
 			$SouthDoor.show()
-			$WallCollisions/SouthCollider.disabled = true
+			$WallCollisions/SouthCollider.set_deferred("disabled", true)
 	else:
 		$NorthDoor.hide()
 		$SouthDoor.hide()
