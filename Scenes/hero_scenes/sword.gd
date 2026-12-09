@@ -35,6 +35,9 @@ func _on_body_entered(body: Node2D) -> void:
 		look_towards(to_global(body.position))
 		body.linear_velocity = Vector2(cos(deg_to_rad(angle)) * body.knockback_magnitude, sin(deg_to_rad(angle)) * body.knockback_magnitude)
 		body.lose_health(1)
+		get_tree().paused = true
+		await get_tree().create_timer(.1).timeout
+		get_tree().paused = false
 
 func look_towards(pos):
 	angle = atan2((to_global(position).y - pos.y), (to_global(position).x - pos.x))
