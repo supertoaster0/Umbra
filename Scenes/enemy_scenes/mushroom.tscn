@@ -1,10 +1,9 @@
-[gd_scene format=3 uid="uid://bgek8qmpbyq0g"]
+[gd_scene format=3 uid="uid://cqcwie7b08sxi"]
 
-[ext_resource type="Script" path="res://Scenes/tile_scenes/mushroom_2.gd" id="1_w3yjt"]
+[ext_resource type="Script" uid="uid://bqctu0061s7sc" path="res://Scenes/enemy_scenes/mushroom.gd" id="1_efpgl"]
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="2_w3yjt"]
 [ext_resource type="Texture2D" uid="uid://0gumb7067652" path="res://Assets/hazard_assets/mushroom_exploding.png" id="3_7kds7"]
 [ext_resource type="Texture2D" uid="uid://2ukdlcegjgh0" path="res://Assets/hazard_assets/mushroom.png" id="4_w3yjt"]
-[ext_resource type="Texture2D" uid="uid://vbgu6a7m8tct" path="res://Assets/hazard_assets/mushroom_spore_explosion.png" id="5_w3yjt"]
 
 [sub_resource type="Shader" id="Shader_ng3g2"]
 code = "shader_type canvas_item;
@@ -116,42 +115,6 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../spores:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("../spores:animation")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"explode"]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("../spores:modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_fl745"]
 resource_name = "flash"
@@ -208,41 +171,19 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
-tracks/1/type = "value"
+tracks/1/type = "method"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../spores:visible")
+tracks/1/path = NodePath("..")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = false
-tracks/2/path = NodePath("../spores:animation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"explode"]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../spores:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [{
+"args": [],
+"method": &"explode"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n4ppm"]
@@ -255,62 +196,28 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
 radius = 26.076809
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3c16j"]
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qekre"]
 light_mode = 1
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7fvnr"]
-atlas = ExtResource("5_w3yjt")
-region = Rect2(0, 0, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ht2tl"]
-atlas = ExtResource("5_w3yjt")
-region = Rect2(144, 0, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lev34"]
-atlas = ExtResource("5_w3yjt")
-region = Rect2(288, 0, 144, 144)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wm01c"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7fvnr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ht2tl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lev34")
-}],
-"loop": 0,
-"name": &"explode",
-"speed": 12.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_yw1k1"]
-radius = 58.502136
-
-[node name="mushroom" type="RigidBody2D" unique_id=1495811398]
+[node name="Mushroom" type="RigidBody2D" unique_id=1495811398]
 collision_layer = 2
 collision_mask = 4
 mass = 6.0
 gravity_scale = 0.0
 lock_rotation = true
-linear_damp = 5.0
-script = ExtResource("1_w3yjt")
+linear_damp = 9.0
+script = ExtResource("1_efpgl")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=2085469006]
 modulate = Color(1, 1, 1, 0.5294118)
 texture_filter = 1
 position = Vector2(0, 2)
-scale = Vector2(3.5, 3.5)
+scale = Vector2(3, 3)
 texture = ExtResource("2_w3yjt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1864798902]
 material = SubResource("ShaderMaterial_wm01c")
-position = Vector2(0, -41)
+position = Vector2(0, -44)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_yw1k1")
 animation = &"idle"
@@ -328,15 +235,17 @@ wait_time = 0.6
 one_shot = true
 autostart = true
 
+[node name="explosionTimer" type="Timer" parent="." unique_id=1081811654]
+wait_time = 0.5
+one_shot = true
+
 [node name="HurtTimer" type="Timer" parent="." unique_id=1502416809]
 wait_time = 0.4
 one_shot = true
 
-[node name="PlayerCollider" type="Area2D" parent="." unique_id=72526710]
-position = Vector2(0, -19)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=862122756]
-shape = SubResource("CircleShape2D_3c16j")
+[node name="JumpTimer" type="Timer" parent="." unique_id=1819385227]
+wait_time = 0.8
+one_shot = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=833246879]
 material = SubResource("CanvasItemMaterial_qekre")
@@ -354,19 +263,7 @@ scale_amount_min = 3.0
 scale_amount_max = 10.35
 color = Color(1, 1, 1, 0)
 
-[node name="spores" type="AnimatedSprite2D" parent="." unique_id=1346839066]
-visible = false
-modulate = Color(1, 1, 1, 0)
-position = Vector2(3, -34)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_wm01c")
-animation = &"explode"
-frame = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="spores" unique_id=1257130407]
-position = Vector2(-1.5, 4.5)
-shape = SubResource("CircleShape2D_yw1k1")
-
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
+[connection signal="timeout" from="explosionTimer" to="." method="_on_explosion_timer_timeout"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
-[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]

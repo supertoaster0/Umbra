@@ -10,6 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://btb1l2s5kl5xq" path="res://Assets/hero_assets/player_SIDE_IDLE.png" id="7_8wy8n"]
 [ext_resource type="Texture2D" uid="uid://b6w5istank82n" path="res://Assets/hero_assets/player_WALK_SIDE.png" id="8_dl88j"]
 
+[sub_resource type="Gradient" id="Gradient_hpu63"]
+offsets = PackedFloat32Array(0, 0.60837436, 0.8546798, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.58712256, 1, 1, 1, 0.30788177, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_awwja"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.34710747, 0.008403301), -2.7962182, -2.7962182, 0, 0, Vector2(0.78512406, 0.2436974), 0.28375995, 0.28375995, 0, 0, Vector2(1, -0.79831934), 0.0, 0.0, 0, 0]
+point_count = 4
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wjmny"]
 shader = ExtResource("3_wjmny")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
@@ -361,6 +370,22 @@ texture_filter = 1
 position = Vector2(0, 19)
 scale = Vector2(3, 3)
 texture = ExtResource("2_pkwdm")
+
+[node name="EclipseParticles" type="CPUParticles2D" parent="." unique_id=934307194]
+scale = Vector2(2, 2)
+emitting = false
+amount = 25
+lifetime = 0.83
+emission_shape = 1
+emission_sphere_radius = 20.81
+gravity = Vector2(0, -150)
+scale_amount_min = 4.0
+scale_amount_max = 7.0
+color = Color(1, 0.95, 0, 1)
+color_ramp = SubResource("Gradient_hpu63")
+hue_variation_min = -0.42
+hue_variation_max = 0.83
+hue_variation_curve = SubResource("Curve_awwja")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=21871704]
 light_mask = 2

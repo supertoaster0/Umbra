@@ -1,10 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 200
-const SLASH_VELOCITY = 300
-const STRIKE_VELOCITY = 1800
-const FRICTION = 0.7
+var SPEED_MULTIPLER := 1.0
 var sword = preload("res://Scenes/hero_scenes/sword.tscn")
 var direction = Vector2(0, 1)
 var combo_meter = 0
@@ -28,7 +25,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if can_move:
 		var input = Input.get_vector("left", "right", "up", "down").normalized()
-		velocity += input * SPEED
+		velocity += input * GAME.SPEED * SPEED_MULTIPLER
 		if Input.is_action_just_pressed("left"):
 			anim_sprite.play("side_walk")
 			anim_sprite.flip_h = true
@@ -60,17 +57,22 @@ func _physics_process(delta: float) -> void:
 			elif direction.x == -1 or direction.x == 1:
 				anim_sprite.play("side_idle")
 
-		velocity *= FRICTION
+		velocity *= GAME.FRICTION
 		if Input.is_action_just_pressed("attack") and can_slash:
 			slash(direction)
 		if Input.is_action_just_pressed("eclipse"):
+			print("tung")
 			if GAME.player_state == "eclipse":
 				stop_eclipse()
 			elif GAME.MANA == 11:
+				print("uhh")
 				start_eclipse()
 		move_and_slide()
 	if GAME.player_state == "eclipse":
-		GAME.MANA -= delta
+		SPEED_MULTIPLER = 1.5
+		GAME.MANA -= delta * 1.8
+		if GAME.MANA <= 0.2:
+			stop_eclipse()
 
 func slash(direction):
 	if combo_meter < 3:
@@ -78,9 +80,9 @@ func slash(direction):
 	else:
 		combo_meter = 1
 	if combo_meter == 3:
-		velocity += direction.normalized() * STRIKE_VELOCITY
+		velocity += direction.normalized() * GAME.STRIKE_VELOCITY
 	else:
-		velocity += direction.normalized() * SLASH_VELOCITY
+		velocity += direction.normalized() * GAME.SLASH_VELOCITY
 	$ComboTimer.start()
 	$AttackTimer.start()
 	can_slash = false
@@ -113,10 +115,13 @@ func lose_health(damage):
 			pass
 
 func start_eclipse():
+	$EclipseParticles.emitting = true
 	$AnimatedSprite2D/AnimationPlayer.play("eclipse_start")
 	GAME.player_state = "eclipse"
 
 func stop_eclipse():
+	$EclipseParticles.emitting = false
+	SPEED_MULTIPLER = 1
 	GAME.player_state = "idle"
 	$AnimatedSprite2D/AnimationPlayer.play("RESET")
 	GAME.MANA = floori(GAME.MANA)
@@ -124,3 +129,7 @@ func stop_eclipse():
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "eclipse_start":
 		$AnimatedSprite2D/AnimationPlayer.play("eclipse")
+
+func knockback(angle, magnitude):
+	if GAME.player_state != "eclipse":
+		velocity = Vector2(cos(deg_to_rad(angle)) * magnitude, sin(deg_to_rad(angle)) * magnitude)

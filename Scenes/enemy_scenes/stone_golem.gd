@@ -40,9 +40,9 @@ func _on_init_timer_timeout() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Player.position.x > position.x:
-		scale.x = 1
-	else:
 		scale.x = -1
+	else:
+		scale.x = 1
 	if state == "move":
 		look_at_player()
 		var delta_x = cos(deg_to_rad(direction))
@@ -67,7 +67,7 @@ func _on_hurt_timer_timeout() -> void:
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player:
 		look_towards(body.global_position)
-		body.velocity = Vector2(cos(deg_to_rad(angle)) * 2500, sin(deg_to_rad(angle)) * 2500)
+		body.knockback(angle, 2500)
 		body.lose_health(3)
 
 

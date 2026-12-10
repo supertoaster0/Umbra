@@ -19,9 +19,9 @@ const enemy_list = [
 	[[3, 5], "wisp", "golem"],
 	[[4, 5], "wisp", "wisp", "wisp", "wisp"],
 	[[2, 5], "wisp", "golem", "wisp", "golem"],
-	[[3, 6], "wisp", "golem", "wisp", "golem", "wisp",],
-	[[2, 5], "wisp", "golem", "wisp", "golem"],
-	[[2, 4], "wisp", "golem", "wisp", "golem", "wisp",],
+	[[3, 6], "wisp", "golem", "mushroom", "golem", "wisp",],
+	[[2, 5], "mushroom", "golem", "mushroom"],
+	[[2, 4], "wisp", "golem", "mushroom", "golem", "mushroom", "wisp", "wisp"],
 ]
 var current_room_index = 0
 

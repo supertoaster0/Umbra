@@ -1,6 +1,6 @@
 extends Enemy
 
-const SPEED = 230
+const SPEED = 160
 var sine_timer := 0.0
 var finish_appear_anim = false
 var direction = 0
@@ -56,5 +56,5 @@ func _on_hurt_timer_timeout() -> void:
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player:
 		look_towards(body.global_position)
-		body.velocity = Vector2(cos(deg_to_rad(angle)) * 1500, sin(deg_to_rad(angle)) * 1500)
+		body.knockback(angle, 1500)
 		body.lose_health(1)

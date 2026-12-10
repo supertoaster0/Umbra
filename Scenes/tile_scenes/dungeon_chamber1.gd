@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var Player : CharacterBody2D
-var mushroom = preload("res://Scenes/enemy_scenes/mushroom_2.tscn")
+var mushroom = preload("res://Scenes/enemy_scenes/mushroom.tscn")
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
 var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 var placement := Vector2.ZERO
