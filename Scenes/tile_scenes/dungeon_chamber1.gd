@@ -30,7 +30,9 @@ func _on_player_collider_body_entered(body: Node2D) -> void:
 		SfxManager.play_sound("lock")
 		bounds = get_parent().enemy_list[get_parent().current_room_index][0]
 		enemy_list = get_parent().enemy_list[get_parent().current_room_index].slice(1)
+		enemy_list.shuffle()
 		total_of_enemies = enemy_list.size()
+		print(enemy_list)
 		is_locked = true
 		refresh_doors()
 		$SpawnTimer.start()

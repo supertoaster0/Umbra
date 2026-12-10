@@ -189,7 +189,7 @@ texture = ExtResource("1_sjxd2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574462982]
 material = SubResource("ShaderMaterial_la1ah")
-position = Vector2(0, -14)
+position = Vector2(0, -25)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"Idle"
@@ -219,7 +219,7 @@ autoplay = &"RESET"
 shape = SubResource("CircleShape2D_awwja")
 
 [node name="InitTimer" type="Timer" parent="." unique_id=1452772445]
-wait_time = 0.6
+wait_time = 0.9
 one_shot = true
 autostart = true
 

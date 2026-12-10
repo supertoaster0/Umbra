@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://0jqwsxuplp6h" path="res://Assets/hazard_assets/stonegolem.png" id="3_g2dhe"]
 [ext_resource type="Texture2D" uid="uid://d27fe718flq3h" path="res://Assets/hazard_assets/stonegolem_STOMP.png" id="4_fl745"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c16j"]
+radius = 97.32934
+
 [sub_resource type="Shader" id="Shader_ng3g2"]
 code = "shader_type canvas_item;
 
@@ -40,6 +43,42 @@ region = Rect2(160, 0, 80, 80)
 [sub_resource type="AtlasTexture" id="AtlasTexture_waa1h"]
 atlas = ExtResource("2_ng3g2")
 region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyngp"]
+atlas = ExtResource("4_fl745")
+region = Rect2(0, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipicj"]
+atlas = ExtResource("4_fl745")
+region = Rect2(110, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87064"]
+atlas = ExtResource("4_fl745")
+region = Rect2(220, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pknh4"]
+atlas = ExtResource("4_fl745")
+region = Rect2(330, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly0ms"]
+atlas = ExtResource("4_fl745")
+region = Rect2(440, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqen"]
+atlas = ExtResource("4_fl745")
+region = Rect2(550, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8kw5"]
+atlas = ExtResource("4_fl745")
+region = Rect2(660, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b2v8"]
+atlas = ExtResource("4_fl745")
+region = Rect2(770, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ooxki"]
+atlas = ExtResource("4_fl745")
+region = Rect2(880, 0, 110, 101)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1ajh"]
 atlas = ExtResource("3_g2dhe")
@@ -81,42 +120,6 @@ region = Rect2(640, 0, 80, 80)
 atlas = ExtResource("3_g2dhe")
 region = Rect2(720, 0, 80, 80)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oyngp"]
-atlas = ExtResource("4_fl745")
-region = Rect2(0, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ipicj"]
-atlas = ExtResource("4_fl745")
-region = Rect2(110, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_87064"]
-atlas = ExtResource("4_fl745")
-region = Rect2(220, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pknh4"]
-atlas = ExtResource("4_fl745")
-region = Rect2(330, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ly0ms"]
-atlas = ExtResource("4_fl745")
-region = Rect2(440, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgqen"]
-atlas = ExtResource("4_fl745")
-region = Rect2(550, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j8kw5"]
-atlas = ExtResource("4_fl745")
-region = Rect2(660, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3b2v8"]
-atlas = ExtResource("4_fl745")
-region = Rect2(770, 0, 110, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ooxki"]
-atlas = ExtResource("4_fl745")
-region = Rect2(880, 0, 110, 101)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_awwja"]
 animations = [{
 "frames": [{
@@ -135,6 +138,38 @@ animations = [{
 "loop": 1,
 "name": &"Idle",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyngp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipicj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87064")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pknh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly0ms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8kw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b2v8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ooxki")
+}],
+"loop": 0,
+"name": &"Stomp",
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -170,38 +205,6 @@ animations = [{
 "loop": 1,
 "name": &"Walk",
 "speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oyngp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ipicj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_87064")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pknh4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ly0ms")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgqen")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j8kw5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3b2v8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ooxki")
-}],
-"loop": 1,
-"name": &"new_animation",
-"speed": 7.0
 }]
 
 [sub_resource type="Animation" id="Animation_g2dhe"]
@@ -311,9 +314,16 @@ position = Vector2(0, 33.999996)
 scale = Vector2(5, 5)
 texture = ExtResource("1_58qc0")
 
+[node name="PlayerCollider" type="Area2D" parent="." unique_id=1718759746]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=531681782]
+position = Vector2(0, -23)
+shape = SubResource("CircleShape2D_3c16j")
+debug_color = Color(0.7, 0, 0, 0.41960785)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=921224531]
 material = SubResource("ShaderMaterial_ng3g2")
-position = Vector2(0, -41)
+position = Vector2(0, -39)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"Idle"
@@ -336,6 +346,14 @@ autostart = true
 wait_time = 0.5
 one_shot = true
 
+[node name="IdleTimer" type="Timer" parent="." unique_id=1939253971]
+wait_time = 4.0
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=214455929]
+wait_time = 0.28
+one_shot = true
+
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1032178412]
 material = SubResource("CanvasItemMaterial_ng3g2")
 emitting = false
@@ -352,5 +370,9 @@ scale_amount_min = 3.0
 scale_amount_max = 10.35
 color = Color(1, 1, 1, 0)
 
+[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
