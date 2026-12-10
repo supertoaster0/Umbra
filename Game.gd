@@ -4,6 +4,7 @@ var HEALTH = 10
 var MAX_HEALTH = 10
 var MANA = 0
 var MAX_MANA = 11
+var player_state = "idle"
 
 func reset():
 	HEALTH = MAX_HEALTH

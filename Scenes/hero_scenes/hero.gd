@@ -63,7 +63,14 @@ func _physics_process(delta: float) -> void:
 		velocity *= FRICTION
 		if Input.is_action_just_pressed("attack") and can_slash:
 			slash(direction)
+		if Input.is_action_just_pressed("eclipse"):
+			if GAME.player_state == "eclipse":
+				stop_eclipse()
+			elif GAME.MANA == 11:
+				start_eclipse()
 		move_and_slide()
+	if GAME.player_state == "eclipse":
+		GAME.MANA -= delta
 
 func slash(direction):
 	if combo_meter < 3:
@@ -98,8 +105,22 @@ func _on_fall_timer_timeout() -> void:
 	can_move = true
 
 func lose_health(damage):
-	SfxManager.play_sound("hurt")
-	$AnimatedSprite2D/AnimationPlayer.play("flash")
-	GAME.HEALTH -= damage
-	if GAME.HEALTH <= 0:
-		pass
+	if GAME.player_state != "eclipse":
+		SfxManager.play_sound("hurt")
+		$AnimatedSprite2D/AnimationPlayer.play("flash")
+		GAME.HEALTH -= damage
+		if GAME.HEALTH <= 0:
+			pass
+
+func start_eclipse():
+	$AnimatedSprite2D/AnimationPlayer.play("eclipse_start")
+	GAME.player_state = "eclipse"
+
+func stop_eclipse():
+	GAME.player_state = "idle"
+	$AnimatedSprite2D/AnimationPlayer.play("RESET")
+	GAME.MANA = floori(GAME.MANA)
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "eclipse_start":
+		$AnimatedSprite2D/AnimationPlayer.play("eclipse")

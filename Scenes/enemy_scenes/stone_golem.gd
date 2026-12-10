@@ -40,9 +40,9 @@ func _on_init_timer_timeout() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Player.position.x > position.x:
-		$AnimatedSprite2D.flip_h = true
+		scale.x = 1
 	else:
-		$AnimatedSprite2D.flip_h = false
+		scale.x = -1
 	if state == "move":
 		look_at_player()
 		var delta_x = cos(deg_to_rad(direction))
