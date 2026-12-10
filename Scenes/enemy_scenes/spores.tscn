@@ -96,6 +96,7 @@ _data = {
 radius = 100.005
 
 [node name="Spores" type="Area2D" unique_id=1519873907]
+z_index = -2
 script = ExtResource("1_guu28")
 
 [node name="spores" type="AnimatedSprite2D" parent="." unique_id=815214643]

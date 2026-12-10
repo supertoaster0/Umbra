@@ -17,9 +17,7 @@ var possible_doors = {
 var total_of_enemies = 3
 var amount_of_enemies = 0
 var killed_enemies = 0
-var enemy_list = [
-	"mushroom", "mushroom", "golem", "wisp"
-]
+var enemy_list = []
 var bounds = []
 
 func _ready() -> void:
@@ -33,6 +31,7 @@ func _on_player_collider_body_entered(body: Node2D) -> void:
 		enemy_list = get_parent().enemy_list[get_parent().current_room_index].slice(1)
 		enemy_list.shuffle()
 		total_of_enemies = enemy_list.size()
+		print(total_of_enemies)
 		print(enemy_list)
 		is_locked = true
 		refresh_doors()
@@ -41,7 +40,7 @@ func _on_player_collider_body_entered(body: Node2D) -> void:
 
 func get_neighbors():
 	if placement.x < 6:
-		if get_parent().GRID[placement.y][placement.x + 1] == "#" or get_parent().GRID[placement.y][placement.x + 1] == "x":
+		if get_parent().GRID[placement.y][placement.x + 1] == "#":
 			possible_doors["east"] = true
 
 	if placement.x > 0:

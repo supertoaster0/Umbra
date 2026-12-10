@@ -341,6 +341,7 @@ script = ExtResource("1_g2dhe")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1616095511]
 modulate = Color(1, 1, 1, 0.5294118)
+z_index = -2
 texture_filter = 1
 position = Vector2(0, 33.999996)
 scale = Vector2(5, 5)
@@ -386,6 +387,10 @@ one_shot = true
 wait_time = 0.28
 one_shot = true
 
+[node name="StompTimer" type="Timer" parent="." unique_id=577908989]
+wait_time = 0.86
+one_shot = true
+
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1032178412]
 material = SubResource("CanvasItemMaterial_ng3g2")
 emitting = false
@@ -408,3 +413,4 @@ color = Color(1, 1, 1, 0)
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="StompTimer" to="." method="_on_stomp_timer_timeout"]

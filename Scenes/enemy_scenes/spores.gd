@@ -12,8 +12,6 @@ func _on_potency_timer_timeout() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		var angle = look_towards(body.global_position)
-		body.knockback(angle, 1500)
 		body.lose_health(1)
 		print("tung")
 

@@ -17,3 +17,7 @@ func play_sound(sound : String):
 			$Lock.play()
 		"SPORES":
 			$SporeExplosion.play()
+		"ECLIPSE":
+			$Eclipse.play()
+		"STOMP":
+			$GolemStomp.play()

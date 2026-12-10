@@ -1,9 +1,9 @@
-[gd_scene format=4 uid="uid://l5tn2roerbeq"]
+[gd_scene format=4 uid="uid://b2aum5si1ca5i"]
 
-[ext_resource type="Script" uid="uid://b44hh2uesqw6y" path="res://main.gd" id="1_h2yge"]
-[ext_resource type="PackedScene" uid="uid://cpbqnylnlwrby" path="res://Scenes/hero_scenes/hero.tscn" id="2_0xm2m"]
-[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="2_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://b3u2tonf3c2jr" path="res://Scenes/ui_scenes/ui.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cd1qkhka80k1p" path="res://Rooms/level_1.gd" id="1_omxof"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="2_hadlb"]
+[ext_resource type="PackedScene" uid="uid://cpbqnylnlwrby" path="res://Scenes/hero_scenes/hero.tscn" id="3_s2bxv"]
+[ext_resource type="PackedScene" uid="uid://b3u2tonf3c2jr" path="res://Scenes/ui_scenes/ui.tscn" id="4_kr73q"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_awwja"]
 light_mode = 1
@@ -64,7 +64,7 @@ stereo = true
 
 [node name="Main" type="Node2D" unique_id=844114508]
 y_sort_enabled = true
-script = ExtResource("1_h2yge")
+script = ExtResource("1_omxof")
 
 [node name="InitialText" type="Label" parent="." unique_id=1986377278]
 material = SubResource("CanvasItemMaterial_awwja")
@@ -73,7 +73,7 @@ offset_top = 108.0
 offset_right = 846.0
 offset_bottom = 194.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_1bvp3")
+theme_override_fonts/font = ExtResource("2_hadlb")
 theme_override_font_sizes/font_size = 64
 text = "THE DARK FOREST"
 horizontal_alignment = 1
@@ -83,21 +83,7 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_7mycd")
 autoplay = &"RESET"
 
-[node name="VictoryText" type="Label" parent="." unique_id=1589276849]
-visible = false
-material = SubResource("CanvasItemMaterial_awwja")
-offset_left = 113.0
-offset_top = 108.0
-offset_right = 846.0
-offset_bottom = 194.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_1bvp3")
-theme_override_font_sizes/font_size = 64
-text = "TO BE CONTINUED..."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Hero" parent="." unique_id=949736591 instance=ExtResource("2_0xm2m")]
+[node name="Hero" parent="." unique_id=949736591 instance=ExtResource("3_s2bxv")]
 material = SubResource("CanvasItemMaterial_qekre")
 position = Vector2(480, 480)
 
@@ -112,7 +98,7 @@ color = Color(0.3723, 0.388365, 0.51, 1)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1846451941]
 environment = SubResource("Environment_qekre")
 
-[node name="UI" parent="." unique_id=1278917781 instance=ExtResource("4_1bvp3")]
+[node name="UI" parent="." unique_id=1278917781 instance=ExtResource("4_kr73q")]
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=496150926]
 process_mode = 3

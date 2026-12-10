@@ -63,6 +63,7 @@ func _on_hurt_timer_timeout() -> void:
 	$AnimatedSprite2D.play("Stomp")
 	$AnimatedSprite2D.position = Vector2(-10.0, -58.0)
 	$IdleTimer.stop()
+	$StompTimer.start()
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player:
@@ -75,6 +76,7 @@ func _on_idle_timer_timeout() -> void:
 	state = "attack"
 	$AnimatedSprite2D.play("Stomp")
 	$AnimatedSprite2D.position = Vector2(-10.0, -58.0)
+	$StompTimer.start()
 	
 
 func _on_attack_timer_timeout() -> void:
@@ -83,3 +85,8 @@ func _on_attack_timer_timeout() -> void:
 	$AnimatedSprite2D.play("Walk")
 	state = "move"
 	$IdleTimer.start()
+
+
+func _on_stomp_timer_timeout() -> void:
+	print("tung")
+	SfxManager.play_sound("stomp")

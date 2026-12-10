@@ -8,6 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://dbadj6vtailck" path="res://Assets/audio_assets/hurt1_sfx.wav" id="6_eh660"]
 [ext_resource type="AudioStream" uid="uid://b8stslmm08q6w" path="res://Assets/audio_assets/lock.wav" id="7_qmvic"]
 [ext_resource type="AudioStream" uid="uid://b7vcy3kre8yo7" path="res://Assets/audio_assets/Grenade1.wav" id="8_8sxov"]
+[ext_resource type="AudioStream" uid="uid://di4v2c70a8ne7" path="res://Assets/audio_assets/stomp_sfx.wav" id="9_ho531"]
+[ext_resource type="AudioStream" uid="uid://b1wipys0ejtp8" path="res://Assets/audio_assets/dash_sfx.wav" id="9_jnc5x"]
 
 [node name="SfxManager" type="Node" unique_id=910832762]
 script = ExtResource("1_qhui8")
@@ -38,3 +40,9 @@ stream = ExtResource("7_qmvic")
 
 [node name="SporeExplosion" type="AudioStreamPlayer" parent="." unique_id=683037332]
 stream = ExtResource("8_8sxov")
+
+[node name="GolemStomp" type="AudioStreamPlayer" parent="." unique_id=910980807]
+stream = ExtResource("9_ho531")
+
+[node name="Eclipse" type="AudioStreamPlayer" parent="." unique_id=2040331883]
+stream = ExtResource("9_jnc5x")

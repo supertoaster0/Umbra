@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 			sine_timer = 0
 			state = "idle"
 			$JumpTimer.start()
-	if Player.position.x > position.x:
+	if Player.global_position.x > global_position.x:
 		$AnimatedSprite2D.flip_h = true
 	else:
 		$AnimatedSprite2D.flip_h = false
@@ -43,7 +43,6 @@ func lose_health(damage):
 		super(damage)
 		if state != "exploding":
 			explode()
-			print(state)
 
 func _physics_process(delta: float) -> void:
 	if state == "move":

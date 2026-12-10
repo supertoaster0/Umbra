@@ -62,11 +62,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("attack") and can_slash:
 			slash(direction)
 		if Input.is_action_just_pressed("eclipse"):
-			print("tung")
 			if GAME.player_state == "eclipse":
 				stop_eclipse()
 			elif GAME.MANA == 11:
-				print("uhh")
 				start_eclipse()
 		move_and_slide()
 	if GAME.player_state == "eclipse":
@@ -118,6 +116,7 @@ func lose_health(damage):
 			pass
 
 func start_eclipse():
+	SfxManager.play_sound("eclipse")
 	$EclipseParticles.emitting = true
 	$AnimatedSprite2D/AnimationPlayer.play("eclipse_start")
 	GAME.player_state = "eclipse"

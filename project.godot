@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DungeonCrawler"
-run/main_scene="uid://l5tn2roerbeq"
+run/main_scene="uid://b2aum5si1ca5i"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
@@ -24,8 +24,7 @@ SfxManager="*uid://ymqetcot0j13"
 
 window/size/viewport_width=960
 window/size/viewport_height=960
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
 
 [input]
 
