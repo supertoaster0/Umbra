@@ -8,6 +8,7 @@ var combo_meter = 0
 var can_slash = true
 var can_combo = false
 var can_move = false
+var target_lightr = 1
 
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -73,6 +74,8 @@ func _physics_process(delta: float) -> void:
 		GAME.MANA -= delta * 1.8
 		if GAME.MANA <= 0.2:
 			stop_eclipse()
+	$AnimatedSprite2D/PointLight2D.texture_scale += (target_lightr-$AnimatedSprite2D/PointLight2D.texture_scale) / 5 * delta * 60
+	target_lightr = 1 + GAME.MANA * 0.1
 
 func slash(direction):
 	if combo_meter < 3:

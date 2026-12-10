@@ -100,7 +100,6 @@ script = ExtResource("1_guu28")
 
 [node name="spores" type="AnimatedSprite2D" parent="." unique_id=815214643]
 visible = false
-top_level = true
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_wm01c")
 animation = &"explode"

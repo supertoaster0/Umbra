@@ -2,9 +2,6 @@ extends Area2D
 
 var deals_damage = true
 
-func _ready() -> void:
-	$spores.position = position
-
 func _on_life_timer_timeout() -> void:
 	queue_free()
 

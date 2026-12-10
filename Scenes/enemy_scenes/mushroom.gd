@@ -34,9 +34,9 @@ func _process(delta: float) -> void:
 			state = "idle"
 			$JumpTimer.start()
 	if Player.position.x > position.x:
-		scale.x = -1
+		$AnimatedSprite2D.flip_h = true
 	else:
-		scale.x = 1
+		$AnimatedSprite2D.flip_h = false
 
 func lose_health(damage):
 	if state == "idle":
