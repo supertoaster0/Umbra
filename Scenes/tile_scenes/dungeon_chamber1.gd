@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var Player : CharacterBody2D
+var mushroom = preload("res://Scenes/enemy_scenes/mushroom_2.tscn")
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
 var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 var placement := Vector2.ZERO
@@ -17,7 +18,7 @@ var total_of_enemies = 3
 var amount_of_enemies = 0
 var killed_enemies = 0
 var enemy_list = [
-	"golem", "golem", "wisp"
+	"mushroom", "mushroom", "golem", "wisp"
 ]
 var bounds = []
 
@@ -93,6 +94,13 @@ func spawn_golem():
 	enemy.position.y = randi_range(250, 800)
 	enemy.Player = Player
 	add_child(enemy)
+	
+func spawn_mushroom():
+	var enemy = mushroom.instantiate()
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
+	enemy.Player = Player
+	add_child(enemy)
 
 func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
@@ -100,6 +108,8 @@ func _on_spawn_timer_timeout() -> void:
 		spawn_wisp()
 	elif enemy_list[amount_of_enemies - 1] == "golem":
 		spawn_golem()
+	elif enemy_list[amount_of_enemies - 1] == "mushroom":
+		spawn_mushroom()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.wait_time = randf_range(bounds[0], bounds[1])
 		$SpawnTimer.start()

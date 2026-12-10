@@ -15,3 +15,5 @@ func play_sound(sound : String):
 			$Hurt.play()
 		"LOCK":
 			$Lock.play()
+		"SPORES":
+			$SporeExplosion.play()
