@@ -6,14 +6,24 @@ var dungeonchamber = preload("res://Scenes/tile_scenes/dungeon_chamber1.tscn")
 var current_room = Vector2.ZERO
 const GRID = [
 	".......",
-	"....#..",
-	"...###.",
-	"#####..",
-	"...#...",
-	"...#...",
+	".......",
+	"...#.#.",
+	"..####.",
+	"...##..",
+	".......",
 	".......",
 ]
-
+const enemy_list = [
+	[[2, 3], "wisp"],
+	[[2, 3], "wisp", "wisp"],
+	[[3, 5], "wisp", "golem"],
+	[[4, 5], "wisp", "wisp", "wisp", "wisp"],
+	[[2, 5], "wisp", "golem", "wisp", "golem"],
+	[[3, 6], "wisp", "golem", "wisp", "golem", "wisp",],
+	[[2, 5], "wisp", "golem", "wisp", "golem"],
+	[[2, 4], "wisp", "golem", "wisp", "golem", "wisp",],
+]
+var current_room_index = 0
 
 func _ready() -> void:
 	generate_rooms(7, 7)

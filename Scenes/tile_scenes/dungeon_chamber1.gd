@@ -19,6 +19,7 @@ var killed_enemies = 0
 var enemy_list = [
 	"golem", "golem", "wisp"
 ]
+var bounds = []
 
 func _ready() -> void:
 	get_neighbors()
@@ -27,6 +28,9 @@ func _ready() -> void:
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player and not spawned_enemies:
 		SfxManager.play_sound("lock")
+		bounds = get_parent().enemy_list[get_parent().current_room_index][0]
+		enemy_list = get_parent().enemy_list[get_parent().current_room_index].slice(1)
+		total_of_enemies = enemy_list.size()
 		is_locked = true
 		refresh_doors()
 		$SpawnTimer.start()
@@ -95,6 +99,7 @@ func _on_spawn_timer_timeout() -> void:
 	elif enemy_list[amount_of_enemies - 1] == "golem":
 		spawn_golem()
 	if amount_of_enemies < total_of_enemies:
+		$SpawnTimer.wait_time = randf_range(bounds[0], bounds[1])
 		$SpawnTimer.start()
 
 func enemy_died(amount):
@@ -102,4 +107,5 @@ func enemy_died(amount):
 	if killed_enemies >= total_of_enemies:
 		is_locked = false
 		SfxManager.play_sound("lock")
+		get_parent().current_room_index += 1
 		refresh_doors()
