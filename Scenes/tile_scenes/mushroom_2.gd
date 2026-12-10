@@ -31,11 +31,13 @@ func _process(delta: float) -> void:
 
 func lose_health(damage):
 	super(damage)
-	explode()
+	if state != "exploding":
+		explode()
+		print(state)
 	state = "hurt"
 
 func _physics_process(delta: float) -> void:
-	print(state)
+	
 	if state == "move":
 		look_at_player()
 		var delta_x = cos(deg_to_rad(direction))
@@ -71,6 +73,8 @@ func _on_explosion_timer_timeout() -> void:
 	$spores.play("explode")
 	SfxManager.play_sound("SPORES")
 	$spores/AnimationPlayer.play("explodes")
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	$AnimatedSprite2D.play("idle")
 	state = "move"
 	freeze = false
