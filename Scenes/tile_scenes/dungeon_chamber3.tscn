@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://lowifjmjt4us"]
 
+[ext_resource type="Script" uid="uid://dkios386phk6y" path="res://Scenes/tile_scenes/dungeon_chamber3.gd" id="1_ktk87"]
 [ext_resource type="Texture2D" uid="uid://dbqs37e6mgyss" path="res://Assets/tile_assets/Dungeon_3_Tileset.png" id="2_oy4ik"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cxyw0"]
@@ -161,6 +162,7 @@ radius = 229.00218
 
 [node name="DungeonChamber1" type="Node2D" unique_id=593218545]
 y_sort_enabled = true
+script = ExtResource("1_ktk87")
 metadata/_edit_vertical_guides_ = [808.0]
 metadata/_edit_horizontal_guides_ = [257.0]
 

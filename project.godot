@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DungeonCrawler"
-run/main_scene="uid://6nrrb78ya2dt"
+run/main_scene="uid://dt70aw5iuioud"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
