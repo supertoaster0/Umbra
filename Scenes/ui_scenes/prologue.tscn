@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://6nrrb78ya2dt"]
+
+[ext_resource type="Script" uid="uid://0aecuinyhdqu" path="res://Scenes/ui_scenes/prologue.gd" id="1_mf3k5"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="2_qw8x2"]
+[ext_resource type="Script" uid="uid://dgjak8j7i76bd" path="res://Scenes/ui_scenes/label.gd" id="3_qw8x2"]
+
+[sub_resource type="Animation" id="Animation_v7q2c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.88, 0.88, 0.88, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_h48vc"]
+resource_name = "fade"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.88, 0.88, 0.88, 0), Color(0.88, 0.88, 0.88, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"trigger_signal"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_237u6"]
+_data = {
+&"RESET": SubResource("Animation_v7q2c"),
+&"fade": SubResource("Animation_h48vc")
+}
+
+[node name="prologue" type="Control" unique_id=1628030194]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mf3k5")
+
+[node name="bg" type="ColorRect" parent="." unique_id=83752849]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 960.0
+color = Color(0.0486, 0.059639994, 0.09, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1090289734]
+layout_mode = 1
+offset_left = 146.0
+offset_top = 257.0
+offset_right = 818.0
+offset_bottom = 693.0
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("2_qw8x2")
+theme_override_font_sizes/normal_font_size = 40
+text = "The world has fallen into neverending darkness, and humanity is close to ending, yet some humans keep holding out hope. "
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1470515022]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=1119622543]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 716.0
+offset_right = 598.0
+offset_bottom = 759.0
+theme_override_colors/font_color = Color(0.88, 0.88, 0.88, 0)
+theme_override_fonts/font = ExtResource("2_qw8x2")
+theme_override_font_sizes/font_size = 32
+text = "[space] to skip"
+script = ExtResource("3_qw8x2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=344845097]
+libraries/ = SubResource("AnimationLibrary_237u6")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="potato" from="Label" to="." method="_on_label_potato"]

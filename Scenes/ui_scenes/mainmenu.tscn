@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://dt70aw5iuioud"]
+
+[ext_resource type="Script" uid="uid://cki200dl57nxr" path="res://mainmenu.gd" id="1_nk8hp"]
+[ext_resource type="Texture2D" uid="uid://bok33bbqgcqf0" path="res://Assets/mainmenu_BG.png" id="2_mwevs"]
+[ext_resource type="Texture2D" uid="uid://bakwco438hyke" path="res://Assets/mainmenu_BUTTON.png" id="3_jv8rw"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="4_2paj8"]
+[ext_resource type="Texture2D" uid="uid://bgg7mcisl4btl" path="res://Assets/player_body.png" id="5_2h47r"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dfh2b"]
+load_path = "res://.godot/imported/mainmenu_BUTTON.png-f2b8c5d0dd3637e27a6e9d82a4061857.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dlsh0"]
+load_path = "res://.godot/imported/mainmenu_BUTTON.png-f2b8c5d0dd3637e27a6e9d82a4061857.ctex"
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qekre"]
+
+[sub_resource type="Gradient" id="Gradient_h7jce"]
+offsets = PackedFloat32Array(0, 0.47706422, 0.60091746, 0.7522936, 0.89908254, 1)
+colors = PackedColorArray(0.98, 0.9653, 0.8036, 1, 0.67431194, 0.66419727, 0.5529358, 1, 0.6092468, 0.6001081, 0.49958235, 1, 0.51120716, 0.503539, 0.41918984, 1, 0.24613675, 0.2424447, 0.20183213, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qekre"]
+gradient = SubResource("Gradient_h7jce")
+width = 70
+height = 70
+fill = 1
+fill_from = Vector2(0.4936306, 0.49044585)
+fill_to = Vector2(0.84076434, 0.11464968)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ao1d7"]
+load_path = "res://.godot/imported/player_head.png-e19792fee854532da5e0c032e4c9d463.ctex"
+
+[sub_resource type="Animation" id="Animation_nk8hp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.34906584]
+}
+
+[sub_resource type="Animation" id="Animation_mwevs"]
+resource_name = "look_down"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.34906584]
+}
+
+[sub_resource type="Animation" id="Animation_jv8rw"]
+resource_name = "look_front"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2paj8"]
+resource_name = "look_up"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.34906584]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2h47r"]
+_data = {
+&"RESET": SubResource("Animation_nk8hp"),
+&"look_down": SubResource("Animation_mwevs"),
+&"look_front": SubResource("Animation_jv8rw"),
+&"look_up": SubResource("Animation_2paj8")
+}
+
+[node name="mainmenu" type="Control" unique_id=1016273036]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nk8hp")
+
+[node name="bg" type="TextureRect" parent="." unique_id=1321489054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mwevs")
+
+[node name="PLAY" type="TextureRect" parent="." unique_id=1064255135]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 302.0
+offset_right = 536.0
+offset_bottom = 458.0
+texture = ExtResource("3_jv8rw")
+metadata/_edit_group_ = true
+
+[node name="play" type="Button" parent="PLAY" unique_id=129747801]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 462.0
+offset_bottom = 151.0
+theme_override_fonts/font = ExtResource("4_2paj8")
+theme_override_font_sizes/font_size = 80
+text = "PLAY"
+flat = true
+
+[node name="CREDITS" type="TextureRect" parent="." unique_id=933983113]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 497.0
+offset_right = 536.0
+offset_bottom = 653.0
+texture = SubResource("CompressedTexture2D_dfh2b")
+metadata/_edit_group_ = true
+
+[node name="credits" type="Button" parent="CREDITS" unique_id=232156254]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 462.0
+offset_bottom = 151.0
+theme_override_fonts/font = ExtResource("4_2paj8")
+theme_override_font_sizes/font_size = 64
+text = "CREDITS
+"
+flat = true
+
+[node name="QUIT" type="TextureRect" parent="." unique_id=92356927]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 692.0
+offset_right = 536.0
+offset_bottom = 848.0
+texture = SubResource("CompressedTexture2D_dlsh0")
+metadata/_edit_group_ = true
+
+[node name="quit" type="Button" parent="QUIT" unique_id=1044225627]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 462.0
+offset_bottom = 151.0
+theme_override_fonts/font = ExtResource("4_2paj8")
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+flat = true
+
+[node name="title" type="Label" parent="." unique_id=1733592829]
+material = SubResource("CanvasItemMaterial_qekre")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -288.0
+offset_top = 71.0
+offset_right = 288.0
+offset_bottom = 263.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_2paj8")
+theme_override_font_sizes/font_size = 144
+text = "U M B R A"
+
+[node name="PointLight2D" type="PointLight2D" parent="title" unique_id=1072012377]
+visible = false
+position = Vector2(274.00003, 94.00001)
+scale = Vector2(10.71875, 4.4062495)
+texture = SubResource("GradientTexture2D_qekre")
+
+[node name="body" type="TextureRect" parent="." unique_id=246538540]
+layout_mode = 0
+offset_left = 655.0
+offset_top = 636.0
+offset_right = 841.0
+offset_bottom = 838.0
+texture = ExtResource("5_2h47r")
+
+[node name="head" type="TextureRect" parent="." unique_id=1553303389]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 419.0
+offset_right = 928.0
+offset_bottom = 638.0
+rotation = 0.34906584
+pivot_offset = Vector2(180, 180)
+texture = SubResource("CompressedTexture2D_ao1d7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="head" unique_id=1903995776]
+libraries/ = SubResource("AnimationLibrary_2h47r")
+
+[node name="lightcursor" type="PointLight2D" parent="." unique_id=1598388]
+position = Vector2(650.00006, 475)
+scale = Vector2(5, 5)
+energy = 3.0
+texture = SubResource("GradientTexture2D_qekre")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1834355465]
+color = Color(0.20400001, 0.24253333, 0.34, 1)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1079350897]
+position = Vector2(500, 670)
+
+[connection signal="pressed" from="PLAY/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="QUIT/quit" to="." method="_on_quit_pressed"]
