@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://bol5dfd8hogg5"]
+
+[ext_resource type="Script" uid="uid://blxeayvjebi80" path="res://Scenes/ui_scenes/deathscreen.gd" id="1_e6da0"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="1_qjn8j"]
+[ext_resource type="Texture2D" uid="uid://bgg7mcisl4btl" path="res://Assets/player_body.png" id="2_e6da0"]
+[ext_resource type="Texture2D" uid="uid://dl4ktbcnp2p3b" path="res://Assets/hero_assets/player_head_extinguished.png" id="4_knnou"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_knnou"]
+load_path = "res://.godot/imported/player_head.png-e19792fee854532da5e0c032e4c9d463.ctex"
+
+[sub_resource type="Animation" id="Animation_e6da0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_knnou"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uun8c"]
+_data = {
+&"RESET": SubResource("Animation_e6da0"),
+&"fade": SubResource("Animation_knnou")
+}
+
+[node name="deathscreen" type="Control" unique_id=256627681]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e6da0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1380373168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.0462, 0.0462, 1)
+
+[node name="you died" type="Label" parent="." unique_id=1651615063]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 23.0
+offset_right = 712.0
+offset_bottom = 258.0
+theme_override_fonts/font = ExtResource("1_qjn8j")
+theme_override_font_sizes/font_size = 108
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=486634083]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.5
+offset_top = -252.0
+offset_right = 238.5
+offset_bottom = -163.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_qjn8j")
+theme_override_font_sizes/font_size = 32
+text = "seems like the only light 
+remaining has gone out.."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1756501635]
+modulate = Color(0.78, 0.87533337, 1, 0.07058824)
+position = Vector2(1125, 59)
+rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="body" type="TextureRect" parent="Node2D2" unique_id=1307624576]
+modulate = Color(1.685791, 0.6297661, 0.6297661, 1)
+offset_left = 655.0
+offset_top = 636.0
+offset_right = 841.0
+offset_bottom = 838.0
+texture = ExtResource("2_e6da0")
+flip_h = true
+
+[node name="head" type="TextureRect" parent="Node2D2" unique_id=634521187]
+modulate = Color(1.685791, 0.6297661, 0.6297661, 1)
+offset_left = 570.0
+offset_top = 419.0
+offset_right = 928.0
+offset_bottom = 638.0
+rotation = -0.5235988
+pivot_offset = Vector2(180, 180)
+texture = SubResource("CompressedTexture2D_knnou")
+flip_h = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=87502954]
+position = Vector2(1125, -276)
+rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="body" type="TextureRect" parent="Node2D" unique_id=1088403420]
+modulate = Color(1, 0.76, 0.76399994, 1)
+offset_left = 655.0
+offset_top = 636.0
+offset_right = 841.0
+offset_bottom = 838.0
+texture = ExtResource("2_e6da0")
+
+[node name="head" type="TextureRect" parent="Node2D" unique_id=303245235]
+modulate = Color(1, 0.76, 0.76399994, 1)
+offset_left = 570.0
+offset_top = 419.0
+offset_right = 928.0
+offset_bottom = 638.0
+rotation = 0.5235988
+pivot_offset = Vector2(180, 180)
+texture = ExtResource("4_knnou")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=553275887]
+
+[node name="backtomenu" type="Label" parent="." unique_id=803014285]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -218.0
+offset_right = 116.0
+offset_bottom = -154.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("1_qjn8j")
+theme_override_font_sizes/font_size = 48
+text = "> restart"
+
+[node name="Button" type="Button" parent="backtomenu" unique_id=985361858]
+layout_mode = 0
+offset_left = -21.0
+offset_top = -1.0
+offset_right = 251.0
+offset_bottom = 65.0
+disabled = true
+flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="backtomenu" unique_id=1382246310]
+libraries/ = SubResource("AnimationLibrary_uun8c")
+
+[connection signal="pressed" from="backtomenu/Button" to="." method="_on_button_pressed"]

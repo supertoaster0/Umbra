@@ -77,7 +77,6 @@ func _on_idle_timer_timeout() -> void:
 	$AnimatedSprite2D.play("Stomp")
 	$AnimatedSprite2D.position = Vector2(-10.0, -58.0)
 	$StompTimer.start()
-	
 
 func _on_attack_timer_timeout() -> void:
 	$AnimatedSprite2D.position = Vector2(0, -39.0)
@@ -88,5 +87,10 @@ func _on_attack_timer_timeout() -> void:
 
 
 func _on_stomp_timer_timeout() -> void:
-	print("tung")
 	SfxManager.play_sound("stomp")
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	if $AnimatedSprite2D.animation == "Stomp":
+		if $AnimatedSprite2D.frame == 6:
+			$landparticles.play("particles")
+			$landparticles/AnimationPlayer.play("fade")
