@@ -113,7 +113,7 @@ func lose_health(damage):
 		$AnimatedSprite2D/AnimationPlayer.play("flash")
 		GAME.HEALTH -= damage
 		if GAME.HEALTH <= 0:
-			pass
+			get_tree().change_scene_to_file("res://Scenes/ui_scenes/deathscreen.tscn")
 
 func start_eclipse():
 	SfxManager.play_sound("eclipse")
