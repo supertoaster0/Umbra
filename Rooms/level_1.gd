@@ -3,34 +3,45 @@ extends Level
 const possible_levels = [
 	[
 		".......",
-		".......",
-		"..###..",
-		"...##..",
-		"....#..",
-		".......",
-		".......",
+		"....###",
+		"...##.@",
+		"...#...",
+		"..##...",
+		"..#.&..",
+		".$###..",
 	],
 	[
 		".......",
+		".#&....",
+		".#.....",
+		".###...",
+		".#.##..",
+		".&..#..",
+		"....##@",
+	],
+	[
 		".......",
-		"...#...",
+		".#&....",
+		".#.....",
+		".####..",
+		"....#..",
+		"..@.#..",
 		"..###..",
-		"..##...",
+	],
+	[
 		".......",
+		"....&#.",
+		".&...#.",
+		".#####.",
+		"...#...",
+		"...##@.",
 		".......",
 	],
 ]
 
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber1.tscn")
-	enemy_list = [
-		[[2, 3], "wisp", "wisp",],
-		[[3, 5], "mushroom", "wisp", "mushroom"],
-		[[2, 4], "wisp", "wisp", "wisp", "mushroom"],
-		[[4, 6], "wisp", "mushroom", "mushroom", "golem"],
-		[[4, 5], "golem", "golem", "golem", "mushroom", "wisp"],
-		[[3, 7], "wisp", "golem", "golem", "mushroom", "wisp", "wisp", "mushroom"],
-	]
+	enemy_list = ["wisp", "mushroom",  "wisp", "mushroom", "golem", "wisp", "golem", "wisp", "mushroom"]
 	GRID = possible_levels.pick_random()
 	super()
 

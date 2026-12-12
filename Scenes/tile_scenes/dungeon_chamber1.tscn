@@ -107,14 +107,14 @@ size = Vector2(192, 96.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yo3nn"]
 size = Vector2(96, 192.125)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
-radius = 229.00218
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7ays"]
+size = Vector2(755.99994, 137.17874)
 
 [node name="DungeonChamber1" type="Node2D" unique_id=593218545]
 y_sort_enabled = true
 script = ExtResource("1_cxyw0")
-metadata/_edit_vertical_guides_ = [808.0]
-metadata/_edit_horizontal_guides_ = [257.0]
+metadata/_edit_vertical_guides_ = [808.0, 668.0]
+metadata/_edit_horizontal_guides_ = [257.0, 676.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2101604529]
 z_index = -10
@@ -130,6 +130,7 @@ tile_map_data = PackedByteArray("AAABAAIAAQADAAAAAAABAAMAAQADAAAAAAABAAQAAQADAAA
 tile_set = SubResource("TileSet_m2o3s")
 
 [node name="NorthDoor" type="TileMapLayer" parent="." unique_id=585633936]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -137,6 +138,7 @@ tile_map_data = PackedByteArray("AAAEAAAAAAADAAAAAAAEAAEAAAADAAAAAAAFAAAAAAADAAA
 tile_set = SubResource("TileSet_hm5u7")
 
 [node name="SouthDoor" type="TileMapLayer" parent="." unique_id=1377468058]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -144,6 +146,7 @@ tile_map_data = PackedByteArray("AAAEAAkAAAADAAAAAAAFAAkAAAADAAAAAAA=")
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="EastDoor" type="TileMapLayer" parent="." unique_id=855443961]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -151,6 +154,7 @@ tile_map_data = PackedByteArray("AAAJAAQAAAADAAAAAAAJAAUAAAADAAAAAAA=")
 tile_set = SubResource("TileSet_7mycd")
 
 [node name="WestDoor" type="TileMapLayer" parent="." unique_id=1084035941]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -216,9 +220,17 @@ debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
 [node name="PlayerCollider" type="Area2D" parent="." unique_id=1404315073]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=2037634239]
-position = Vector2(480, 480)
-rotation = 6.2831855
-shape = SubResource("CircleShape2D_awwja")
+position = Vector2(480.00006, 526.00006)
+rotation = 0.69565713
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_q7ays")
+debug_color = Color(0.7, 0, 0, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlayerCollider" unique_id=627358454]
+position = Vector2(480.00003, 526)
+rotation = -0.6963864
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_q7ays")
 debug_color = Color(0.7, 0, 0, 0.41960785)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=844087458]

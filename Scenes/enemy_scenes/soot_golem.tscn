@@ -1,0 +1,553 @@
+[gd_scene format=3 uid="uid://c7r5v2wgm7g04"]
+
+[ext_resource type="Script" uid="uid://clft61qhcknxr" path="res://Scenes/enemy_scenes/stone_golem.gd" id="1_yk0l2"]
+[ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="2_on5nk"]
+[ext_resource type="Texture2D" uid="uid://bd6ime524g1hw" path="res://Assets/hazard_assets/volcanogolem_IDLE.png" id="3_yk0l2"]
+[ext_resource type="Texture2D" uid="uid://gkkc63t4mv5l" path="res://Assets/hazard_assets/volcanogolem_STOMP.png" id="4_on5nk"]
+[ext_resource type="Texture2D" uid="uid://dkxqcauyi4tbr" path="res://Assets/hazard_assets/volcanogolem_WALK.png" id="5_yk0l2"]
+[ext_resource type="Texture2D" uid="uid://c5p53oabs1pk3" path="res://Assets/land_particles.png" id="6_xjvp0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c16j"]
+radius = 97.32934
+
+[sub_resource type="Shader" id="Shader_ng3g2"]
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float flash_modifier : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    vec4 color = texture(TEXTURE, UV);
+    color.rgb = mix(color.rgb, flash_color.rgb, flash_modifier);
+    COLOR = color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ng3g2"]
+resource_local_to_scene = true
+shader = SubResource("Shader_ng3g2")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odksg"]
+atlas = ExtResource("3_yk0l2")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35e0c"]
+atlas = ExtResource("3_yk0l2")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o4l6"]
+atlas = ExtResource("3_yk0l2")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjvp0"]
+atlas = ExtResource("3_yk0l2")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr7y3"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(0, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13c7s"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(110, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjfyc"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(220, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgqqe"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(330, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6isa"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(440, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lfq6"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(550, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x4cm"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(660, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m4rn"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(770, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk7mt"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(880, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on5nk"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_favy2"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rc3p"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nipr"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjdtr"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(320, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg630"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(400, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qadvi"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(480, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr0sj"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(560, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03k"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(640, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8un0b"]
+atlas = ExtResource("5_yk0l2")
+region = Rect2(720, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5k1q2"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(0, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s88k"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(110, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo0yw"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(220, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3s7b"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(330, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k01gj"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(440, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avb4r"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(550, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75gvm"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(660, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo41i"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(770, 0, 110, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4diuh"]
+atlas = ExtResource("4_on5nk")
+region = Rect2(880, 0, 110, 101)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_awwja"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odksg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35e0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0o4l6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjvp0")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr7y3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13c7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjfyc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgqqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6isa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lfq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x4cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m4rn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk7mt")
+}],
+"loop": 0,
+"name": &"Stomp",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on5nk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_favy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rc3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nipr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjdtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eg630")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qadvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr0sj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8un0b")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5k1q2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0s88k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo0yw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3s7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k01gj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avb4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75gvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo41i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4diuh")
+}],
+"loop": 0,
+"name": &"stomp",
+"speed": 7.0
+}]
+
+[sub_resource type="Animation" id="Animation_g2dhe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fl745"]
+resource_name = "flash"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_koh0x"]
+_data = {
+&"RESET": SubResource("Animation_g2dhe"),
+&"flash": SubResource("Animation_fl745")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
+radius = 52.009613
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ng3g2"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2dhe"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl745"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvfxl"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvbg4"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yufx"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj058"]
+atlas = ExtResource("6_xjvp0")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qekre"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2dhe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fl745")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvfxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvbg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yufx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj058")
+}],
+"loop": 0,
+"name": &"particles",
+"speed": 11.0
+}]
+
+[sub_resource type="Animation" id="Animation_4litq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c0s8e"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hmshr"]
+_data = {
+&"RESET": SubResource("Animation_4litq"),
+&"fade": SubResource("Animation_c0s8e")
+}
+
+[node name="SootGolem" type="RigidBody2D" unique_id=1909645431]
+collision_layer = 2
+collision_mask = 4
+mass = 10.0
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 14.0
+script = ExtResource("1_yk0l2")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1616095511]
+modulate = Color(1, 1, 1, 0.5294118)
+z_index = -2
+texture_filter = 1
+position = Vector2(0, 33.999996)
+scale = Vector2(5, 5)
+texture = ExtResource("2_on5nk")
+
+[node name="PlayerCollider" type="Area2D" parent="." unique_id=1718759746]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=531681782]
+position = Vector2(0, -23)
+shape = SubResource("CircleShape2D_3c16j")
+debug_color = Color(0.7, 0, 0, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=921224531]
+material = SubResource("ShaderMaterial_ng3g2")
+position = Vector2(0, -61)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_awwja")
+animation = &"Walk"
+autoplay = "Idle"
+frame = 1
+frame_progress = 0.9505737
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1685419751]
+libraries/ = SubResource("AnimationLibrary_koh0x")
+autoplay = &"RESET"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532283338]
+position = Vector2(0, -17)
+shape = SubResource("CircleShape2D_awwja")
+
+[node name="InitTimer" type="Timer" parent="." unique_id=660548317]
+wait_time = 0.6
+one_shot = true
+autostart = true
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=1882527015]
+wait_time = 0.5
+one_shot = true
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=1939253971]
+wait_time = 4.0
+one_shot = true
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=214455929]
+wait_time = 0.28
+one_shot = true
+
+[node name="StompTimer" type="Timer" parent="." unique_id=577908989]
+wait_time = 0.86
+one_shot = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1032178412]
+material = SubResource("CanvasItemMaterial_ng3g2")
+emitting = false
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 102.8
+initial_velocity_max = 532.71
+angular_velocity_min = -363.36
+angular_velocity_max = 524.86
+scale_amount_min = 3.0
+scale_amount_max = 10.35
+color = Color(1, 1, 1, 0)
+
+[node name="landparticles" type="AnimatedSprite2D" parent="." unique_id=483368647]
+position = Vector2(6.9999995, -15.999999)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_qekre")
+animation = &"particles"
+frame = 5
+frame_progress = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="landparticles" unique_id=1307016021]
+libraries/ = SubResource("AnimationLibrary_hmshr")
+
+[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="StompTimer" to="." method="_on_stomp_timer_timeout"]

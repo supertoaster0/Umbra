@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8tx5kd63yeh3"
+path="res://.godot/imported/Dungeon 3 Theme.wav-c00770fb11b2f964421edf09ac283741.sample"
+
+[deps]
+
+source_file="res://Assets/audio_assets/Dungeon 3 Theme.wav"
+dest_files=["res://.godot/imported/Dungeon 3 Theme.wav-c00770fb11b2f964421edf09ac283741.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
