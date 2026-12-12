@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://tx0p4pgexdvd"]
+
+[ext_resource type="Script" uid="uid://dd0jai65yct81" path="res://Scenes/enemy_scenes/mini_goop.gd" id="1_7l2nb"]
+[ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="1_ub4s5"]
+[ext_resource type="Texture2D" uid="uid://c2eec5yjiwmhk" path="res://Assets/hazard_assets/blackgoopkid_IDLE.png" id="2_7l2nb"]
+[ext_resource type="Texture2D" uid="uid://dkq1jqo2okhg1" path="res://Assets/hazard_assets/blackgoopkid_WALK.png" id="3_3fg8u"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_glad4"]
+load_path = "res://.godot/imported/shadow_ellipse.png-141b8e7b0554879525dca6cc4ab2ecae.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k1ya6"]
+resource_local_to_scene = true
+shader = ExtResource("1_ub4s5")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obo4n"]
+atlas = ExtResource("2_7l2nb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5a3f"]
+atlas = ExtResource("2_7l2nb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss3u0"]
+atlas = ExtResource("2_7l2nb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dh8n2"]
+atlas = ExtResource("3_3fg8u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kde5d"]
+atlas = ExtResource("3_3fg8u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ga7i"]
+atlas = ExtResource("3_3fg8u")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4ida"]
+atlas = ExtResource("3_3fg8u")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xoqd"]
+atlas = ExtResource("3_3fg8u")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqnrh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obo4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5a3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss3u0")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dh8n2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kde5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ga7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4ida")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xoqd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_v6cyt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mk7gd"]
+resource_name = "flicker"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1.0, 0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tds7h"]
+_data = {
+&"RESET": SubResource("Animation_v6cyt"),
+&"flicker": SubResource("Animation_mk7gd")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8w7vu"]
+radius = 22.090721
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ccm7d"]
+radius = 14.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7i2gr"]
+light_mode = 1
+
+[node name="mini_goop" type="RigidBody2D" unique_id=1930928912]
+collision_layer = 2
+collision_mask = 4
+mass = 6.0
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 5.0
+script = ExtResource("1_7l2nb")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=970122838]
+modulate = Color(1, 1, 1, 0.5294118)
+texture_filter = 1
+position = Vector2(0, 24)
+scale = Vector2(2, 2)
+texture = SubResource("CompressedTexture2D_glad4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=553319844]
+material = SubResource("ShaderMaterial_k1ya6")
+position = Vector2(0, -25)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_bqnrh")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=152148878]
+libraries/ = SubResource("AnimationLibrary_tds7h")
+autoplay = &"RESET"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1203981596]
+position = Vector2(1, -19)
+shape = SubResource("CircleShape2D_8w7vu")
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=2106868639]
+wait_time = 0.4
+one_shot = true
+
+[node name="PlayerCollider" type="Area2D" parent="." unique_id=345105730]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=182588283]
+position = Vector2(1, -20)
+shape = SubResource("CircleShape2D_ccm7d")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1453004054]
+material = SubResource("CanvasItemMaterial_7i2gr")
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 102.8
+initial_velocity_max = 532.71
+angular_velocity_min = -363.36
+angular_velocity_max = 524.86
+scale_amount_min = 3.0
+scale_amount_max = 10.35
+color = Color(1, 1, 1, 0)
+
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]

@@ -6,7 +6,7 @@ var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 
 func _ready() -> void:
 	super()
-	bounds = [6, 10]
+	bounds = [3, 5]
 
 func spawn_wisp():
 	var enemy = wisp.instantiate()

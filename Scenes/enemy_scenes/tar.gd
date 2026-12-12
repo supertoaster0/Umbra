@@ -61,7 +61,7 @@ func _on_player_collider_body_entered(body: Node2D) -> void:
 func spawn_child():
 	var child = mini_tar.instantiate()
 	child.position = position
-	child.position += Vector2(randi_range(-20, 20), randi_range(-20, 20))
+	child.position += Vector2(randi_range(-40, 40), randi_range(-40, 40))
 	child.Player = Player
 	get_parent().add_child(child)
 

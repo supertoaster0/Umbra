@@ -13,7 +13,7 @@ const possible_levels = [
 	[
 		".......",
 		".......",
-		".......",
+		"...@...",
 		"...#...",
 		"...##.&",
 		".&..###",
@@ -43,11 +43,12 @@ const possible_levels = [
 
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber2.tscn")
-	enemy_list = ["wisp", "tar", "wisp", "golem", "golem"]
+	enemy_list = ["tar"]
 	light_fragment = preload("res://Scenes/tile_scenes/light_fragment_room2.tscn")
 	GRID = possible_levels.pick_random()
 	super()
 
+#["wisp", "tar", "wisp", "golem", "golem"]
 
 func _on_init_timer_timeout() -> void:
 	$InitialText/AnimationPlayer.play("fade")
