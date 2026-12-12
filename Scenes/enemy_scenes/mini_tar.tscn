@@ -3,8 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_2kp5q"]
 [ext_resource type="Script" uid="uid://cfro2fjijgiug" path="res://Scenes/enemy_scenes/mini_tar.gd" id="1_idatc"]
 [ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="2_idatc"]
-[ext_resource type="Texture2D" uid="uid://dkq1jqo2okhg1" path="res://Assets/hazard_assets/blackgoopkid_WALK.png" id="4_6ind6"]
-[ext_resource type="Texture2D" uid="uid://c2eec5yjiwmhk" path="res://Assets/hazard_assets/blackgoopkid_IDLE.png" id="4_idatc"]
+[ext_resource type="Texture2D" uid="uid://bc84x225ojwe" path="res://Assets/hazard_assets/magma_mini.png" id="4_2kp5q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cjb3l"]
 resource_local_to_scene = true
@@ -12,72 +11,18 @@ shader = ExtResource("2_idatc")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wvdxb"]
-atlas = ExtResource("4_idatc")
+[sub_resource type="AtlasTexture" id="AtlasTexture_idatc"]
+atlas = ExtResource("4_2kp5q")
 region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ind6"]
-atlas = ExtResource("4_idatc")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cjb3l"]
-atlas = ExtResource("4_idatc")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fkasu"]
-atlas = ExtResource("4_6ind6")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_krvn6"]
-atlas = ExtResource("4_6ind6")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_61l7d"]
-atlas = ExtResource("4_6ind6")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nh6qn"]
-atlas = ExtResource("4_6ind6")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kq3gv"]
-atlas = ExtResource("4_6ind6")
-region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hndrh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wvdxb")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6ind6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cjb3l")
+"texture": SubResource("AtlasTexture_idatc")
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fkasu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_krvn6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_61l7d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nh6qn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kq3gv")
-}],
-"loop": 1,
-"name": &"Walk",
 "speed": 4.0
 }]
 
@@ -227,8 +172,8 @@ material = SubResource("ShaderMaterial_cjb3l")
 position = Vector2(0, -25)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_hndrh")
-animation = &"Walk"
-autoplay = "Walk"
+animation = &"Idle"
+autoplay = "Idle"
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=758586540]
 position = Vector2(0, 3.5)
@@ -257,14 +202,6 @@ shape = SubResource("CircleShape2D_rc2op")
 wait_time = 0.4
 one_shot = true
 
-[node name="IdleTimer" type="Timer" parent="." unique_id=1480821124]
-wait_time = 2.0
-one_shot = true
-
-[node name="WalkTimer" type="Timer" parent="." unique_id=1541307095]
-wait_time = 5.0
-one_shot = true
-
 [node name="PlayerCollider" type="Area2D" parent="." unique_id=824192239]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=124109420]
@@ -287,7 +224,9 @@ scale_amount_min = 3.0
 scale_amount_max = 10.35
 color = Color(1, 1, 1, 0)
 
+[node name="JumpTimer" type="Timer" parent="." unique_id=1851486707]
+one_shot = true
+
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
-[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
-[connection signal="timeout" from="WalkTimer" to="." method="_on_walk_timer_timeout"]
 [connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]

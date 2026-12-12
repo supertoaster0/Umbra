@@ -5,7 +5,7 @@ var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 
 func _ready() -> void:
 	super()
-	bounds = [3, 4]
+	bounds = [4, 6]
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player and not spawned_enemies:
@@ -28,9 +28,6 @@ func spawn_golem():
 	enemy.position.y = randi_range(250, 800)
 	enemy.Player = Player
 	add_child(enemy)
-
-func spawn_tar():
-	pass
 	
 func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
@@ -38,8 +35,6 @@ func _on_spawn_timer_timeout() -> void:
 		spawn_wisp()
 	elif enemy_list[amount_of_enemies - 1] == "golem":
 		spawn_golem()
-	elif enemy_list[amount_of_enemies - 1] == "tar":
-		spawn_tar()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.wait_time = randf_range(bounds[0], bounds[1])
 		$SpawnTimer.start()

@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 				stop_eclipse()
 			elif GAME.MANA == 11:
 				start_eclipse()
-		move_and_slide()
+	move_and_slide()
 	if GAME.player_state == "eclipse":
 		SPEED_MULTIPLER = 1.5
 		GAME.MANA -= delta * 1.8

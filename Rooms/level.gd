@@ -4,6 +4,7 @@ class_name Level
 @onready var Player: CharacterBody2D = $Hero
 @onready var Camera: Camera2D = $Camera2D
 var dungeonchamber : Resource
+var light_fragment : Resource
 var current_room = Vector2.ZERO
 var GRID = [
 	".......",
@@ -16,6 +17,7 @@ var GRID = [
 ]
 var enemy_list = []
 var current_room_index = 0
+var found_exit = false
 
 func _ready() -> void:
 	generate_rooms(7, 7)
@@ -23,8 +25,15 @@ func _ready() -> void:
 func generate_rooms(base, height):
 	for i in height:
 		for j in base:
-			if GRID[i][j] == "#" or GRID[i][j] == "x":
+			if GRID[i][j] == "#":
 				var room = dungeonchamber.instantiate()
+				room.position.x = (j - 3) * 960
+				room.position.y = (i - 3) * 960
+				room.placement = Vector2(j, i)
+				room.Player = Player
+				add_child(room)
+			elif GRID[i][j] == "@":
+				var room = light_fragment.instantiate()
 				room.position.x = (j - 3) * 960
 				room.position.y = (i - 3) * 960
 				room.placement = Vector2(j, i)
@@ -40,5 +49,6 @@ func _process(delta: float) -> void:
 		current_room.y -= 1
 	if Player.position.y > current_room.y * 960 + 960:
 		current_room.y += 1
-	Camera.position.x = current_room.x * 960 + 480.0
-	Camera.position.y = current_room.y * 960 + 480.0
+	if not found_exit:
+		Camera.position.x = current_room.x * 960 + 480.0
+		Camera.position.y = current_room.y * 960 + 480.0

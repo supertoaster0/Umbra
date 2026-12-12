@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daqplfnsaq48b"
-path="res://.godot/imported/volcanogolem_STOMP.png-8b93f5237460057c26818ec5a07096ec.ctex"
+uid="uid://c7c3fd32ssj8j"
+path="res://.godot/imported/light_fragment.png-45cd65626969fe7f9ede29fa97934187.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/enemy_scenes/volcanogolem_STOMP.png"
-dest_files=["res://.godot/imported/volcanogolem_STOMP.png-8b93f5237460057c26818ec5a07096ec.ctex"]
+source_file="res://Assets/light_fragment.png"
+dest_files=["res://.godot/imported/light_fragment.png-45cd65626969fe7f9ede29fa97934187.ctex"]
 
 [params]
 

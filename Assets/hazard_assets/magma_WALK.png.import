@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wen8fvhsuv8t"
-path="res://.godot/imported/volcanogolem_WALK.png-7d85937892c32c469c6fd3157b69d6c2.ctex"
+uid="uid://dxbi845ktepwj"
+path="res://.godot/imported/magma_WALK.png-68c7506669c1d84bd44ca9bf4db24736.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/enemy_scenes/volcanogolem_WALK.png"
-dest_files=["res://.godot/imported/volcanogolem_WALK.png-7d85937892c32c469c6fd3157b69d6c2.ctex"]
+source_file="res://Assets/hazard_assets/magma_WALK.png"
+dest_files=["res://.godot/imported/magma_WALK.png-68c7506669c1d84bd44ca9bf4db24736.ctex"]
 
 [params]
 

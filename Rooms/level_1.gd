@@ -41,7 +41,8 @@ const possible_levels = [
 
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber1.tscn")
-	enemy_list = ["wisp", "mushroom",  "wisp", "mushroom", "golem", "wisp", "golem", "wisp", "mushroom"]
+	enemy_list = ["wisp", "mushroom",  "wisp", "mushroom", "golem", "wisp", "golem"]
+	light_fragment = preload("res://Scenes/tile_scenes/light_fragment_room1.tscn")
 	GRID = possible_levels.pick_random()
 	super()
 

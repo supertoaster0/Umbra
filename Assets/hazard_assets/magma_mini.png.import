@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcfmmx1rr4oqb"
-path="res://.godot/imported/volcanogolem_IDLE.png-044ea39769393fae74a5b6be50a2ed6d.ctex"
+uid="uid://bc84x225ojwe"
+path="res://.godot/imported/magma_mini.png-abea916d276f00c8e2268f2d8029b462.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/enemy_scenes/volcanogolem_IDLE.png"
-dest_files=["res://.godot/imported/volcanogolem_IDLE.png-044ea39769393fae74a5b6be50a2ed6d.ctex"]
+source_file="res://Assets/hazard_assets/magma_mini.png"
+dest_files=["res://.godot/imported/magma_mini.png-abea916d276f00c8e2268f2d8029b462.ctex"]
 
 [params]
 

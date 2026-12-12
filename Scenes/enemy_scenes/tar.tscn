@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_d04al"]
 [ext_resource type="Script" uid="uid://bn08ym6nl7d46" path="res://Scenes/enemy_scenes/tar.gd" id="1_o4ai8"]
 [ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="2_atsls"]
-[ext_resource type="Texture2D" uid="uid://kj7u4ubdc23i" path="res://Assets/hazard_assets/blackgoop_IDLE.png" id="3_o4ai8"]
-[ext_resource type="Texture2D" uid="uid://bptm5dui6qixx" path="res://Assets/hazard_assets/blackgoop_WALK.png" id="4_atsls"]
+[ext_resource type="Texture2D" uid="uid://ckh2vtvhoej3p" path="res://Assets/hazard_assets/magma_IDLE.png" id="4_o4ai8"]
+[ext_resource type="Texture2D" uid="uid://dxbi845ktepwj" path="res://Assets/hazard_assets/magma_WALK.png" id="5_u41u7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u41u7"]
 resource_local_to_scene = true
@@ -13,36 +13,24 @@ shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_modifier = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0i651"]
-atlas = ExtResource("3_o4ai8")
-region = Rect2(0, 0, 64, 64)
+atlas = ExtResource("4_o4ai8")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3yv7s"]
-atlas = ExtResource("3_o4ai8")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("4_o4ai8")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rh1db"]
-atlas = ExtResource("3_o4ai8")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4ai8"]
-atlas = ExtResource("4_atsls")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u41u7"]
-atlas = ExtResource("4_atsls")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("4_o4ai8")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vykid"]
-atlas = ExtResource("4_atsls")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("5_u41u7")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_56428"]
-atlas = ExtResource("4_atsls")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b11db"]
-atlas = ExtResource("4_atsls")
-region = Rect2(256, 0, 64, 64)
+atlas = ExtResource("5_u41u7")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_awwja"]
 animations = [{
@@ -62,19 +50,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o4ai8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u41u7")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_vykid")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_56428")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b11db")
 }],
 "loop": 1,
 "name": &"Walk",
@@ -212,24 +191,24 @@ collision_layer = 2
 collision_mask = 4
 gravity_scale = 0.0
 lock_rotation = true
-linear_damp = 9.0
+linear_damp = 12.0
 script = ExtResource("1_o4ai8")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1876187186]
 modulate = Color(1, 1, 1, 0.5294118)
 texture_filter = 1
-position = Vector2(0, 2.000002)
-scale = Vector2(5, 5)
+position = Vector2(0, 6)
+scale = Vector2(3, 3)
 texture = ExtResource("1_d04al")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1373665364]
 material = SubResource("ShaderMaterial_u41u7")
-position = Vector2(0, -50)
+position = Vector2(0, -38)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_awwja")
 animation = &"Walk"
 autoplay = "Idle"
-frame_progress = 0.16463919
+frame_progress = 0.7774208
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=1149798557]
 position = Vector2(0, 4)
@@ -263,12 +242,7 @@ wait_time = 0.6
 one_shot = true
 autostart = true
 
-[node name="IdleTimer" type="Timer" parent="." unique_id=821902723]
-wait_time = 2.0
-one_shot = true
-
-[node name="WalkTimer" type="Timer" parent="." unique_id=774450886]
-wait_time = 5.0
+[node name="JumpTimer" type="Timer" parent="." unique_id=821902723]
 one_shot = true
 
 [node name="PlayerCollider" type="Area2D" parent="." unique_id=854257837]
@@ -295,6 +269,5 @@ color = Color(1, 1, 1, 0)
 
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
 [connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]
-[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
-[connection signal="timeout" from="WalkTimer" to="." method="_on_walk_timer_timeout"]
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]

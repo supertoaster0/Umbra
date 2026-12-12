@@ -1,0 +1,335 @@
+[gd_scene format=4 uid="uid://ew7heborhlmt"]
+
+[ext_resource type="Script" uid="uid://3w4dfxeuxx6u" path="res://Scenes/tile_scenes/light_fragment_room.gd" id="1_2v1px"]
+[ext_resource type="Texture2D" uid="uid://dbqs37e6mgyss" path="res://Assets/tile_assets/Dungeon_3_Tileset.png" id="2_2v1px"]
+[ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="3_jcpe8"]
+[ext_resource type="Texture2D" uid="uid://c7c3fd32ssj8j" path="res://Assets/light_fragment.png" id="4_k8x80"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4g5ba"]
+texture = ExtResource("2_2v1px")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jcpe8"]
+tile_size = Vector2i(48, 48)
+sources/0 = SubResource("TileSetAtlasSource_4g5ba")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k8x80"]
+texture = ExtResource("2_2v1px")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_md3vd"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_k8x80")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ds3em"]
+texture = ExtResource("2_2v1px")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_uw27n"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_ds3em")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m2mwh"]
+texture = ExtResource("2_2v1px")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2fjqn"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_m2mwh")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lds1j"]
+texture = ExtResource("2_2v1px")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dmocx"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_lds1j")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvv1g"]
+size = Vector2(384, 191.96875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_er8ku"]
+size = Vector2(384, 95.984375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apw0g"]
+size = Vector2(96, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_525k3"]
+size = Vector2(96, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jhlx4"]
+size = Vector2(96, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpu63"]
+size = Vector2(192, 192.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxyw0"]
+size = Vector2(192, 96.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yo3nn"]
+size = Vector2(96, 192.125)
+
+[sub_resource type="Gradient" id="Gradient_2v1px"]
+offsets = PackedFloat32Array(0, 0.4359606, 0.81527096, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7463054, 1, 1, 1, 0.51165915, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_awwja"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_q4w8u"]
+offsets = PackedFloat32Array(0.00625, 0.6754808, 0.7375)
+colors = PackedColorArray(0.91, 0.90651166, 0.7007, 1, 0.23871797, 0.23780286, 0.18381286, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xmpim"]
+gradient = SubResource("Gradient_q4w8u")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.49609375, 0.49609375)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
+radius = 54.00926
+
+[node name="LightFragmentRoom" type="Node2D" unique_id=593218545]
+y_sort_enabled = true
+script = ExtResource("1_2v1px")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2101604529]
+z_index = -10
+offset_right = 960.0
+offset_bottom = 960.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="OPEN DUNGEON" type="TileMapLayer" parent="." unique_id=1858188768]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAABAAEAAAABAAEAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAABAAQAAAACAAAAAAABAAUAAAACAAAAAAACAAEAAAAAAAEAAAACAAIAAAACAAAAAAACAAMAAAACAAAAAAACAAQAAAAAAAAAAAACAAUAAAACAAAAAAADAAEAAAAAAAEAAAADAAIAAAACAAAAAAADAAMAAAACAAAAAAADAAQAAAACAAAAAAADAAUAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAACAAAAAAAEAAMAAAACAAAAAAAEAAQAAAACAAAAAAAEAAUAAAACAAAAAAAFAAEAAAAAAAEAAAAFAAIAAAAAAAAAAAAFAAMAAAACAAAAAAAFAAQAAAACAAAAAAAFAAUAAAABAAAAAAAGAAEAAAAAAAEAAAAGAAIAAAABAAAAAAAGAAMAAAACAAAAAAAGAAQAAAADAAAAAAAGAAUAAAACAAAAAAAHAAEAAAAAAAEAAAAHAAIAAAACAAAAAAAHAAMAAAADAAAAAAAHAAQAAAACAAAAAAAHAAUAAAACAAAAAAAIAAEAAAABAAEAAAAIAAIAAAACAAAAAAAIAAMAAAACAAAAAAAIAAQAAAACAAAAAAAIAAUAAAABAAAAAAABAAYAAAABAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAABAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAIAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAADAAAAAAAFAAcAAAACAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAABAAgAAAACAAAAAAACAAgAAAABAAAAAAADAAgAAAACAAAAAAAEAAgAAAACAAAAAAAFAAgAAAACAAAAAAAGAAgAAAACAAAAAAAHAAgAAAACAAAAAAAIAAgAAAABAAAAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAABAAAAAAABAAMAAAAJAAEAAAAAAAQAAAAJAAIAAAAAAAQAAAAJAAMAAAAAAAQAAAAJAAQAAAAAAAQAAAAJAAUAAAAAAAQAAAAJAAYAAAAAAAQAAAAJAAcAAAAAAAQAAAAJAAgAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAIAAAABAAQAAAAAAAMAAAABAAQAAAAAAAQAAAABAAQAAAAAAAUAAAABAAQAAAAAAAYAAAABAAQAAAAAAAcAAAABAAQAAAAAAAgAAAABAAQAAAABAAkAAAAAAAMAAAACAAkAAAAAAAMAAAADAAkAAAAAAAMAAAAEAAkAAAAAAAMAAAAFAAkAAAAAAAMAAAAGAAkAAAAAAAMAAAAHAAkAAAAAAAMAAAAIAAkAAAAAAAMAAAA=")
+tile_set = SubResource("TileSet_jcpe8")
+
+[node name="NorthDoor" type="TileMapLayer" parent="." unique_id=912370491]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAAAAQACAAAAAAAEAAEAAQABAAAAAAAFAAAAAQACAAAAAAAFAAEAAQACAAAAAAAGAAAAAQADAAIAAAADAAAAAQACAAIAAAA=")
+tile_set = SubResource("TileSet_md3vd")
+
+[node name="SouthDoor" type="TileMapLayer" parent="." unique_id=1338150007]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAkAAQACAAAAAAAFAAkAAQACAAAAAAAGAAkAAQADAAMAAAADAAkAAQACAAMAAAA=")
+tile_set = SubResource("TileSet_uw27n")
+
+[node name="EastDoor" type="TileMapLayer" parent="." unique_id=237115299]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAQAAQACAAAAAAAJAAUAAQACAAAAAAAJAAMAAQADAAIAAAAJAAYAAQADAAMAAAA=")
+tile_set = SubResource("TileSet_2fjqn")
+
+[node name="WestDoor" type="TileMapLayer" parent="." unique_id=1423706133]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAQAAQACAAAAAAAAAAUAAQACAAAAAAAAAAMAAQACAAIAAAAAAAYAAQACAAMAAAA=")
+tile_set = SubResource("TileSet_dmocx")
+
+[node name="WallCollisions" type="StaticBody2D" parent="." unique_id=797462762]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCollisions" unique_id=667582247]
+position = Vector2(192, 96.015625)
+shape = SubResource("RectangleShape2D_fvv1g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WallCollisions" unique_id=1205741300]
+position = Vector2(768, 96.015625)
+shape = SubResource("RectangleShape2D_fvv1g")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WallCollisions" unique_id=964442222]
+position = Vector2(768, 911.9922)
+shape = SubResource("RectangleShape2D_er8ku")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WallCollisions" unique_id=2045937684]
+position = Vector2(192, 911.9922)
+shape = SubResource("RectangleShape2D_er8ku")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="WallCollisions" unique_id=1443605086]
+position = Vector2(48, 288)
+shape = SubResource("RectangleShape2D_apw0g")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="WallCollisions" unique_id=137813974]
+position = Vector2(912, 288)
+shape = SubResource("RectangleShape2D_525k3")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="WallCollisions" unique_id=1037400018]
+position = Vector2(912, 720)
+shape = SubResource("RectangleShape2D_jhlx4")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="WallCollisions" unique_id=1017067132]
+position = Vector2(48, 720)
+shape = SubResource("RectangleShape2D_jhlx4")
+
+[node name="NorthCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=288201267]
+position = Vector2(480, 95.75)
+shape = SubResource("RectangleShape2D_hpu63")
+debug_color = Color(0.7, 0.66499996, 0, 0.41960785)
+
+[node name="SouthCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=2138672137]
+position = Vector2(480, 912.125)
+shape = SubResource("RectangleShape2D_cxyw0")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="EastCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=387657743]
+position = Vector2(912, 479.9375)
+shape = SubResource("RectangleShape2D_yo3nn")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="WestCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=1660632216]
+position = Vector2(48, 479.9375)
+shape = SubResource("RectangleShape2D_yo3nn")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1226872121]
+z_index = 4
+position = Vector2(480, 468)
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 0.85
+emission_shape = 1
+emission_sphere_radius = 18.78
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 180.0
+angular_velocity_min = 177.14
+angular_velocity_max = 314.29
+scale_amount_min = 12.0
+scale_amount_max = 17.0
+color_ramp = SubResource("Gradient_2v1px")
+
+[node name="LightFragment" type="Area2D" parent="." unique_id=1123672480]
+y_sort_enabled = true
+
+[node name="Shadow" type="Sprite2D" parent="LightFragment" unique_id=1314157698]
+modulate = Color(1, 1, 1, 0.5568628)
+z_index = -2
+position = Vector2(480, 511)
+scale = Vector2(2, 2)
+texture = ExtResource("3_jcpe8")
+
+[node name="Sprite2D" type="Sprite2D" parent="LightFragment" unique_id=545384460]
+material = SubResource("CanvasItemMaterial_awwja")
+position = Vector2(480, 463)
+scale = Vector2(2, 2)
+texture = ExtResource("4_k8x80")
+
+[node name="PointLight2D" type="PointLight2D" parent="LightFragment/Sprite2D" unique_id=1678063553]
+position = Vector2(0, 1.5)
+scale = Vector2(1.3333334, 1.3333334)
+energy = 1.5
+texture = SubResource("GradientTexture2D_xmpim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightFragment" unique_id=364249466]
+position = Vector2(480, 463)
+shape = SubResource("CircleShape2D_awwja")
+
+[node name="ChangeTimer" type="Timer" parent="." unique_id=1449355725]
+wait_time = 0.8
+one_shot = true
+
+[connection signal="body_entered" from="LightFragment" to="." method="_on_light_fragment_body_entered"]
+[connection signal="timeout" from="ChangeTimer" to="." method="_on_change_timer_timeout"]

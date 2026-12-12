@@ -6,7 +6,7 @@ var tar = preload("res://Scenes/enemy_scenes/tar.tscn")
 
 func _ready() -> void:
 	super()
-	bounds = [2, 4]
+	bounds = [5, 7]
 
 func _on_player_collider_body_entered(body: Node2D) -> void:
 	if body is Player and not spawned_enemies:
