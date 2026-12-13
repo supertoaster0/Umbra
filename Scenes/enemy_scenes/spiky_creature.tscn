@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://kggjs1cxmqgh"]
+
+[ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="1_hselk"]
+[ext_resource type="Script" uid="uid://cwcl7outuf4ev" path="res://Scenes/enemy_scenes/spiky_creature.gd" id="1_odqcw"]
+[ext_resource type="Texture2D" uid="uid://7o3ysoyyq6ck" path="res://Assets/hazard_assets/spikycreature.png" id="2_odqcw"]
+[ext_resource type="Texture2D" uid="uid://1mkoi6rp8nnb" path="res://Assets/hazard_assets/spikycreature_SPIKE.png" id="3_0jtiu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p0wdo"]
+load_path = "res://.godot/imported/shadow_ellipse.png-141b8e7b0554879525dca6cc4ab2ecae.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k1ya6"]
+resource_local_to_scene = true
+shader = ExtResource("1_hselk")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_modifier = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5on"]
+atlas = ExtResource("2_odqcw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0ybt"]
+atlas = ExtResource("2_odqcw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l0xh"]
+atlas = ExtResource("3_0jtiu")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef57l"]
+atlas = ExtResource("3_0jtiu")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a0gf3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5on")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0ybt")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l0xh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef57l")
+}],
+"loop": 0,
+"name": &"spike_attack",
+"speed": 2.0
+}]
+
+[sub_resource type="Animation" id="Animation_v6cyt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mk7gd"]
+resource_name = "flicker"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/flash_modifier")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1.0, 0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CPUParticles2D:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CPUParticles2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0jtiu"]
+resource_name = "spike_attack"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"explode"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tds7h"]
+_data = {
+&"RESET": SubResource("Animation_v6cyt"),
+&"flicker": SubResource("Animation_mk7gd"),
+&"spike_attack": SubResource("Animation_0jtiu")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w308o"]
+radius = 22.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7i2gr"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_53i8p"]
+radius = 56.0357
+
+[node name="spiky_creature" type="RigidBody2D" unique_id=1778524942]
+collision_layer = 2
+collision_mask = 4
+mass = 6.0
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 5.0
+script = ExtResource("1_odqcw")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=970122838]
+modulate = Color(1, 1, 1, 0.5294118)
+texture_filter = 1
+position = Vector2(0, 24)
+scale = Vector2(4, 4)
+texture = SubResource("CompressedTexture2D_p0wdo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=553319844]
+material = SubResource("ShaderMaterial_k1ya6")
+position = Vector2(-4, -8)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_a0gf3")
+animation = &"spike_attack"
+autoplay = "Idle"
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D" unique_id=1617629483]
+libraries/ = SubResource("AnimationLibrary_tds7h")
+autoplay = &"RESET"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1203981596]
+position = Vector2(-4, -8)
+shape = SubResource("CircleShape2D_w308o")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1453004054]
+material = SubResource("CanvasItemMaterial_7i2gr")
+lifetime = 0.21
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_min = 102.8
+initial_velocity_max = 532.71
+angular_velocity_min = -363.36
+angular_velocity_max = 524.86
+scale_amount_min = 3.0
+scale_amount_max = 10.35
+color = Color(1, 1, 1, 0)
+
+[node name="spikeTimer" type="Timer" parent="." unique_id=43010063]
+wait_time = 2.0
+one_shot = true
+
+[node name="PlayerCollider" type="Area2D" parent="." unique_id=1089698775]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollider" unique_id=1463434730]
+position = Vector2(-4, -8)
+shape = SubResource("CircleShape2D_53i8p")
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=362995014]
+wait_time = 0.4
+one_shot = true
+
+[node name="InitTimer" type="Timer" parent="." unique_id=46658759]
+wait_time = 0.9
+one_shot = true
+autostart = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="timeout" from="spikeTimer" to="." method="_on_spike_timer_timeout"]
+[connection signal="body_entered" from="PlayerCollider" to="." method="_on_player_collider_body_entered"]
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="timeout" from="InitTimer" to="." method="_on_init_timer_timeout"]

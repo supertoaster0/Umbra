@@ -27,3 +27,5 @@ func play_sound(sound : String):
 			$Die.play()
 		"CLICK":
 			$Click.play()
+		"SPIKES":
+			$Spikes.play()

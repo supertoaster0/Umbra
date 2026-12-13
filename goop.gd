@@ -1,6 +1,6 @@
 extends Enemy
 
-const SPEED = 160
+const SPEED = 120
 var finish_appear_anim = false
 var direction = 0
 var state = "idle"
