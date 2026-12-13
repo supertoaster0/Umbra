@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ddjouglaym4wj"]
+
+[ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_kyjed"]
+[ext_resource type="Script" uid="uid://coofrig0d4xqv" path="res://Scenes/tile_scenes/healing_potion.gd" id="1_snoib"]
+[ext_resource type="Texture2D" uid="uid://funm6c8x28dq" path="res://Assets/tile_assets/health_potion.png" id="3_qpbcr"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qpbcr"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_qpbcr"]
+offsets = PackedFloat32Array(0, 0.530303, 0.86088157)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7093664, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_awwja"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_q4w8u"]
+offsets = PackedFloat32Array(0.00625, 0.6754808, 0.7375)
+colors = PackedColorArray(0.91, 0.90651166, 0.7007, 1, 0.23871797, 0.23780286, 0.18381286, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xmpim"]
+gradient = SubResource("Gradient_q4w8u")
+width = 150
+height = 150
+fill = 1
+fill_from = Vector2(0.49609375, 0.49609375)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
+radius = 21.023796
+
+[node name="Heart" type="Area2D" unique_id=262386223]
+y_sort_enabled = true
+script = ExtResource("1_snoib")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1841389485]
+modulate = Color(1, 1, 1, 0.5568628)
+z_index = -2
+position = Vector2(-1, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("1_kyjed")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1464611509]
+material = SubResource("CanvasItemMaterial_qpbcr")
+position = Vector2(0, -27)
+emitting = false
+amount = 32
+lifetime = 0.5700000000000001
+one_shot = true
+explosiveness = 0.73
+emission_shape = 1
+emission_sphere_radius = 24.92
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 70.0
+initial_velocity_max = 80.0
+scale_amount_min = 5.0
+scale_amount_max = 8.0
+color = Color(0.6745098, 0.81960785, 0.5764706, 1)
+color_ramp = SubResource("Gradient_qpbcr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1610901205]
+material = SubResource("CanvasItemMaterial_awwja")
+position = Vector2(0, -50)
+scale = Vector2(2, 2)
+texture = ExtResource("3_qpbcr")
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=327175332]
+position = Vector2(0.5, 2)
+scale = Vector2(1.3333334, 1.3333334)
+energy = 1.5
+texture = SubResource("GradientTexture2D_xmpim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=829373566]
+position = Vector2(0, -29)
+shape = SubResource("CircleShape2D_awwja")
+
+[node name="Timer" type="Timer" parent="." unique_id=866514132]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

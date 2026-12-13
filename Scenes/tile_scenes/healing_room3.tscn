@@ -1,0 +1,293 @@
+[gd_scene format=4 uid="uid://decn6rap4gqlp"]
+
+[ext_resource type="Script" uid="uid://dci851gj6p0g0" path="res://Scenes/tile_scenes/healing_room.gd" id="1_c2u00"]
+[ext_resource type="Texture2D" uid="uid://dbqs37e6mgyss" path="res://Assets/tile_assets/Dungeon_3_Tileset.png" id="2_c2u00"]
+[ext_resource type="PackedScene" uid="uid://ddjouglaym4wj" path="res://Scenes/tile_scenes/healing_potion.tscn" id="3_qqk73"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_stxs8"]
+texture = ExtResource("2_c2u00")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qqk73"]
+tile_size = Vector2i(48, 48)
+sources/0 = SubResource("TileSetAtlasSource_stxs8")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p7pv5"]
+texture = ExtResource("2_c2u00")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2ek2j"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_p7pv5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m2okj"]
+texture = ExtResource("2_c2u00")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_j8ger"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_m2okj")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8xonn"]
+texture = ExtResource("2_c2u00")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_irsdy"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_8xonn")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3dub7"]
+texture = ExtResource("2_c2u00")
+texture_region_size = Vector2i(48, 48)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qmtr1"]
+tile_size = Vector2i(48, 48)
+sources/1 = SubResource("TileSetAtlasSource_3dub7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvv1g"]
+size = Vector2(384, 191.96875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_er8ku"]
+size = Vector2(384, 95.984375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apw0g"]
+size = Vector2(96, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_525k3"]
+size = Vector2(96, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jhlx4"]
+size = Vector2(96, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpu63"]
+size = Vector2(192, 192.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxyw0"]
+size = Vector2(192, 96.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yo3nn"]
+size = Vector2(96, 192.125)
+
+[sub_resource type="Gradient" id="Gradient_awwja"]
+offsets = PackedFloat32Array(0, 0.4359606, 0.81527096, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7463054, 1, 1, 1, 0.51165915, 1, 1, 1, 0)
+
+[node name="HealingRoom" type="Node2D" unique_id=593218545]
+y_sort_enabled = true
+script = ExtResource("1_c2u00")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2101604529]
+z_index = -10
+offset_right = 960.0
+offset_bottom = 960.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="OPEN DUNGEON" type="TileMapLayer" parent="." unique_id=1887451476]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAABAAEAAAABAAEAAAABAAIAAAACAAAAAAABAAMAAAAAAAAAAAABAAQAAAACAAAAAAABAAUAAAACAAAAAAACAAEAAAAAAAEAAAACAAIAAAACAAAAAAACAAMAAAACAAAAAAACAAQAAAAAAAAAAAACAAUAAAACAAAAAAADAAEAAAAAAAEAAAADAAIAAAACAAAAAAADAAMAAAACAAAAAAADAAQAAAACAAAAAAADAAUAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAACAAAAAAAEAAMAAAACAAAAAAAEAAQAAAACAAAAAAAEAAUAAAACAAAAAAAFAAEAAAAAAAEAAAAFAAIAAAAAAAAAAAAFAAMAAAACAAAAAAAFAAQAAAACAAAAAAAFAAUAAAABAAAAAAAGAAEAAAAAAAEAAAAGAAIAAAABAAAAAAAGAAMAAAACAAAAAAAGAAQAAAADAAAAAAAGAAUAAAACAAAAAAAHAAEAAAAAAAEAAAAHAAIAAAACAAAAAAAHAAMAAAADAAAAAAAHAAQAAAACAAAAAAAHAAUAAAACAAAAAAAIAAEAAAABAAEAAAAIAAIAAAACAAAAAAAIAAMAAAACAAAAAAAIAAQAAAACAAAAAAAIAAUAAAABAAAAAAABAAYAAAABAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAABAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAIAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAADAAAAAAAFAAcAAAACAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAABAAgAAAACAAAAAAACAAgAAAABAAAAAAADAAgAAAACAAAAAAAEAAgAAAACAAAAAAAFAAgAAAACAAAAAAAGAAgAAAACAAAAAAAHAAgAAAACAAAAAAAIAAgAAAABAAAAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAABAAAAAAABAAMAAAAJAAEAAAAAAAQAAAAJAAIAAAAAAAQAAAAJAAMAAAAAAAQAAAAJAAQAAAAAAAQAAAAJAAUAAAAAAAQAAAAJAAYAAAAAAAQAAAAJAAcAAAAAAAQAAAAJAAgAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAIAAAABAAQAAAAAAAMAAAABAAQAAAAAAAQAAAABAAQAAAAAAAUAAAABAAQAAAAAAAYAAAABAAQAAAAAAAcAAAABAAQAAAAAAAgAAAABAAQAAAABAAkAAAAAAAMAAAACAAkAAAAAAAMAAAADAAkAAAAAAAMAAAAEAAkAAAAAAAMAAAAFAAkAAAAAAAMAAAAGAAkAAAAAAAMAAAAHAAkAAAAAAAMAAAAIAAkAAAAAAAMAAAA=")
+tile_set = SubResource("TileSet_qqk73")
+
+[node name="NorthDoor" type="TileMapLayer" parent="." unique_id=568845312]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAAAAQACAAAAAAAEAAEAAQABAAAAAAAFAAAAAQACAAAAAAAFAAEAAQACAAAAAAAGAAAAAQADAAIAAAADAAAAAQACAAIAAAA=")
+tile_set = SubResource("TileSet_2ek2j")
+
+[node name="SouthDoor" type="TileMapLayer" parent="." unique_id=1146742898]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAkAAQACAAAAAAAFAAkAAQACAAAAAAAGAAkAAQADAAMAAAADAAkAAQACAAMAAAA=")
+tile_set = SubResource("TileSet_j8ger")
+
+[node name="EastDoor" type="TileMapLayer" parent="." unique_id=1701851979]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAJAAQAAQACAAAAAAAJAAUAAQACAAAAAAAJAAMAAQADAAIAAAAJAAYAAQADAAMAAAA=")
+tile_set = SubResource("TileSet_irsdy")
+
+[node name="WestDoor" type="TileMapLayer" parent="." unique_id=1747154322]
+z_index = -5
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAQAAQACAAAAAAAAAAUAAQACAAAAAAAAAAMAAQACAAIAAAAAAAYAAQACAAMAAAA=")
+tile_set = SubResource("TileSet_qmtr1")
+
+[node name="WallCollisions" type="StaticBody2D" parent="." unique_id=797462762]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCollisions" unique_id=667582247]
+position = Vector2(192, 96.015625)
+shape = SubResource("RectangleShape2D_fvv1g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WallCollisions" unique_id=1205741300]
+position = Vector2(768, 96.015625)
+shape = SubResource("RectangleShape2D_fvv1g")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WallCollisions" unique_id=964442222]
+position = Vector2(768, 911.9922)
+shape = SubResource("RectangleShape2D_er8ku")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WallCollisions" unique_id=2045937684]
+position = Vector2(192, 911.9922)
+shape = SubResource("RectangleShape2D_er8ku")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="WallCollisions" unique_id=1443605086]
+position = Vector2(48, 288)
+shape = SubResource("RectangleShape2D_apw0g")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="WallCollisions" unique_id=137813974]
+position = Vector2(912, 288)
+shape = SubResource("RectangleShape2D_525k3")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="WallCollisions" unique_id=1037400018]
+position = Vector2(912, 720)
+shape = SubResource("RectangleShape2D_jhlx4")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="WallCollisions" unique_id=1017067132]
+position = Vector2(48, 720)
+shape = SubResource("RectangleShape2D_jhlx4")
+
+[node name="NorthCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=288201267]
+position = Vector2(480, 95.75)
+shape = SubResource("RectangleShape2D_hpu63")
+debug_color = Color(0.7, 0.66499996, 0, 0.41960785)
+
+[node name="SouthCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=2138672137]
+position = Vector2(480, 912.125)
+shape = SubResource("RectangleShape2D_cxyw0")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="EastCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=387657743]
+position = Vector2(912, 479.9375)
+shape = SubResource("RectangleShape2D_yo3nn")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="WestCollider" type="CollisionShape2D" parent="WallCollisions" unique_id=1660632216]
+position = Vector2(48, 479.9375)
+shape = SubResource("RectangleShape2D_yo3nn")
+debug_color = Color(0.7019608, 0.6666667, 0, 0.41960785)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=416098575]
+z_index = 4
+position = Vector2(480, 468)
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 0.85
+emission_shape = 1
+emission_sphere_radius = 18.78
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 180.0
+angular_velocity_min = 177.14
+angular_velocity_max = 314.29
+scale_amount_min = 12.0
+scale_amount_max = 17.0
+color_ramp = SubResource("Gradient_awwja")
+
+[node name="Heart" parent="." unique_id=262386223 instance=ExtResource("3_qqk73")]
+position = Vector2(480, 517)
+
+[node name="ChangeTimer" type="Timer" parent="." unique_id=1449355725]
+wait_time = 0.8
+one_shot = true
+
+[connection signal="timeout" from="ChangeTimer" to="." method="_on_change_timer_timeout"]

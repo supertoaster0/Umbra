@@ -21,3 +21,9 @@ func play_sound(sound : String):
 			$Eclipse.play()
 		"STOMP":
 			$GolemStomp.play()
+		"HEAL":
+			$Heal.play()
+		"DIE":
+			$Die.play()
+		"CLICK":
+			$Click.play()

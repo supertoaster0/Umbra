@@ -14,7 +14,7 @@ var FRICTION = 0.7
 var current_level = 1
 
 func reset():
-	HEALTH = MAX_HEALTH
+	HEALTH = 8
 	MANA = 0
 
 func gain_mana(amount : int):

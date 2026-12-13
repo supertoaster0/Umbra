@@ -44,6 +44,7 @@ const possible_levels = [
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber2.tscn")
 	enemy_list = ["wisp", "tar", "wisp", "tar", "golem", "golem", "tar"]
+	healing_room = preload("res://Scenes/tile_scenes/healing_room2.tscn")
 	light_fragment = preload("res://Scenes/tile_scenes/light_fragment_room2.tscn")
 	GRID = possible_levels.pick_random()
 	GAME.current_level = 2
