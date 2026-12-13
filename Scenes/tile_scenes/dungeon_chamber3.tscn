@@ -163,8 +163,8 @@ radius = 229.00218
 [node name="DungeonChamber1" type="Node2D" unique_id=593218545]
 y_sort_enabled = true
 script = ExtResource("1_ktk87")
-metadata/_edit_vertical_guides_ = [808.0]
-metadata/_edit_horizontal_guides_ = [257.0]
+metadata/_edit_vertical_guides_ = [716.0]
+metadata/_edit_horizontal_guides_ = [717.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2101604529]
 z_index = -10
