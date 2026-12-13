@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dhgkm1vurfppg" path="res://Assets/ui_assets/title_emblem.png" id="2_8otaj"]
 [ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="3_hq68w"]
 [ext_resource type="Texture2D" uid="uid://cmac8k6fne4o3" path="res://Assets/ui_assets/button_emblem.png" id="4_hq68w"]
+[ext_resource type="AudioStream" uid="uid://cde5hus0g0vvl" path="res://Assets/audio_assets/Lose.wav" id="6_lq30p"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8otaj"]
 
@@ -165,6 +166,8 @@ texture = ExtResource("4_hq68w")
 flip_h = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1954060495]
+stream = ExtResource("6_lq30p")
+autoplay = true
 
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
 [connection signal="pressed" from="Main Menu" to="." method="_on_main_menu_pressed"]

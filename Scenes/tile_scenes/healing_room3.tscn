@@ -181,6 +181,7 @@ tile_map_data = PackedByteArray("AAABAAEAAAABAAEAAAABAAIAAAACAAAAAAABAAMAAAAAAAA
 tile_set = SubResource("TileSet_qqk73")
 
 [node name="NorthDoor" type="TileMapLayer" parent="." unique_id=568845312]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -188,6 +189,7 @@ tile_map_data = PackedByteArray("AAAEAAAAAQACAAAAAAAEAAEAAQABAAAAAAAFAAAAAQACAAA
 tile_set = SubResource("TileSet_2ek2j")
 
 [node name="SouthDoor" type="TileMapLayer" parent="." unique_id=1146742898]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -195,6 +197,7 @@ tile_map_data = PackedByteArray("AAAEAAkAAQACAAAAAAAFAAkAAQACAAAAAAAGAAkAAQADAAM
 tile_set = SubResource("TileSet_j8ger")
 
 [node name="EastDoor" type="TileMapLayer" parent="." unique_id=1701851979]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)
@@ -202,6 +205,7 @@ tile_map_data = PackedByteArray("AAAJAAQAAQACAAAAAAAJAAUAAQACAAAAAAAJAAMAAQADAAI
 tile_set = SubResource("TileSet_irsdy")
 
 [node name="WestDoor" type="TileMapLayer" parent="." unique_id=1747154322]
+visible = false
 z_index = -5
 texture_filter = 1
 scale = Vector2(2, 2)

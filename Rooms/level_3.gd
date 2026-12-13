@@ -39,6 +39,18 @@ const possible_levels = [
 	],
 ]
 
+#const possible_levels = [
+	#[
+		#".......",
+		#".......",
+		#".......",
+		#"..@&&..",
+		#".......",
+		#".......",
+		#".......",
+	#],
+#]
+
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber3.tscn")
 	enemy_list = ["wisp", "goop", "wisp", "mushroom", "wisp", "goop", "goop", "golem"]

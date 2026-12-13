@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b8c2b0gisahn8"]
+
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="1_elxw0"]
+[ext_resource type="AudioStream" uid="uid://2tl26qdlcgjk" path="res://Assets/audio_assets/Win.wav" id="2_u2cqk"]
+
+[node name="Victory" type="Node" unique_id=1206864416]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=806760309]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.027000003, 0.03435001, 0.09, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Display" type="Label" parent="." unique_id=1253686356]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.0
+offset_top = -321.0
+offset_right = 328.0
+offset_bottom = 321.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_elxw0")
+theme_override_font_sizes/font_size = 36
+text = "you win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=873903444]
+stream = ExtResource("2_u2cqk")
+autoplay = true

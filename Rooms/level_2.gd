@@ -39,7 +39,17 @@ const possible_levels = [
 	],
 ]
 
-
+#const possible_levels = [
+	#[
+		#".......",
+		#".......",
+		#".......",
+		#"..@&&..",
+		#".......",
+		#".......",
+		#".......",
+	#],
+#]
 
 func _ready() -> void:
 	dungeonchamber = load("res://Scenes/tile_scenes/dungeon_chamber2.tscn")

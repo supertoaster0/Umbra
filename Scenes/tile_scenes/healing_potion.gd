@@ -10,7 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		GAME.HEALTH = GAME.MAX_HEALTH
 		$CPUParticles2D.emitting = true
-		$CollisionShape2D.disabled = true
+		$CollisionShape2D.set_deferred("disabled", true)
 		$Shadow.hide()
 		$Sprite2D.hide()
 		SfxManager.play_sound("heal")

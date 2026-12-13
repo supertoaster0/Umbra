@@ -1,9 +1,9 @@
 extends Node
 
 var HEALTH = 10
-var MAX_HEALTH = 10
+const MAX_HEALTH = 10
 var MANA = 0
-var MAX_MANA = 11
+const MAX_MANA = 11
 var player_state = "idle"
 var ATK_POWER = 1
 var SPEED = 200
@@ -14,7 +14,7 @@ var FRICTION = 0.7
 var current_level = 1
 
 func reset():
-	HEALTH = 8
+	HEALTH = MAX_HEALTH
 	MANA = 0
 
 func gain_mana(amount : int):
@@ -31,4 +31,4 @@ func next_level():
 		3:
 			get_tree().change_scene_to_file("res://Rooms/level3.tscn")
 		4:
-			print("win")
+			get_tree().change_scene_to_file("res://Scenes/ui_scenes/victory.tscn")

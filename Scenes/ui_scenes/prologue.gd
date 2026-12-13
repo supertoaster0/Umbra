@@ -1,49 +1,41 @@
-extends Control
+extends Node
 
-var time = 3
-var can_skip = false
+const TEXT = [
+	"Long ago... \n[space] to continue",
+	"the Sun would bring warmth and life to the world.",
+	"That is until one fateful night, it shattered in 3, scattering across the land.",
+	"An eternal night reigned across the earth, and in its neverending depths conjured untold terrors...",
+	"Darkness consumed all, and Humanity was on the brink of extinction.",
+	"However, they still cling to hope",
+	"A hope for someone to bring back the light",
+	"Their collective wishes and desires formed a single being...",
+	"You.\nA living lantern, carrying the last spark of humanity's wish.",
+	"A being formed with one purpose: to bring back light to the world that was enshrouded in darkness.",
+	"Reunite the 3 shards and return the Sun to its former glory...",
+	"But beware, amongst the twisting halls of shadows hides formidable foes you'll need to defeat",
+	"Good luck",
+]
+var index := 0
+var char_timer := 0.0
 
-var starting_text = "The world has fallen into neverending darkness, and humanity is close to ending, yet some humans keep holding out hope."
-var text1 = "Their collective wish and desire to be saved forms a simple being: a lantern – the last of the mortals’ aspiration for salvation."
-var text2 = "A being formed with one purpose: to bring back light to the world that was enshrouded in darkness."
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$RichTextLabel.text = starting_text
-	$RichTextLabel.visible_ratio = 0.0
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_LINEAR)
-	tween.tween_property(
-		$RichTextLabel,
-		"visible_ratio",
-		1.0,
-		time
-	)
+	$Skip.visible_characters = -1
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("attack"):
+		index += 1
+		if index == TEXT.size():
+			get_tree().change_scene_to_file("res://Scenes/ui_scenes/mainmenu.tscn")
+		else:
+			$Display.visible_characters = 0
+			$Display.text = TEXT[index]
+	if event.is_action_pressed("escape"):
+		get_tree().change_scene_to_file("res://Scenes/ui_scenes/mainmenu.tscn")
+			
 func _process(delta: float) -> void:
-	if can_skip:
-		if Input.is_action_just_pressed("skip"):
-			if $RichTextLabel.text == starting_text:
-				$Label.visible = false
-				$RichTextLabel.text = text1
-				write()
-			elif $RichTextLabel.text == text1:
-				$RichTextLabel.text = text2
-				write()
-			elif $RichTextLabel.text == text2:
-				get_tree().change_scene_to_file("res://Scenes/ui_scenes/mainmenu.tscn")
-		
-	
-func write():
-	$RichTextLabel.visible_ratio = 0.0
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_LINEAR)
-	tween.tween_property(
-		$RichTextLabel,
-		"visible_ratio",
-		1.0,
-		time)
-		
-func _on_timer_timeout() -> void:
-	$Label/AnimationPlayer.play("fade")
-func _on_label_potato() -> void:
-	can_skip = true
+	char_timer += delta
+	if char_timer >= 0.02:
+		if $Display.visible_characters < len(TEXT[index]):
+			SfxManager.play_sound("click")
+			$Display.visible_characters += 1
+			char_timer = 0.0
