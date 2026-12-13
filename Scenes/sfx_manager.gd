@@ -1,5 +1,7 @@
 extends Node
 
+var menu_playing = false
+
 func play_sound(sound : String):
 	match sound.to_upper():
 		"SLASH":
@@ -29,3 +31,14 @@ func play_sound(sound : String):
 			$Click.play()
 		"SPIKES":
 			$Spikes.play()
+		"MENU_PLAY":
+			$MainMenu.play()
+		"MENU_STOP":
+			$MainMenu.stop()
+		"GHOST":
+			$GhostOrb.play()
+		"FRAGMENT":
+			$Fragment.play()
+
+func _on_main_menu_finished() -> void:
+	$MainMenu.play()

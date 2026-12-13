@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c25e3q6p4loxm" path="res://Scenes/enemy_scenes/ghost.gd" id="1_5xpa1"]
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="1_vbrvy"]
 [ext_resource type="Shader" uid="uid://4pkc377pw3v5" path="res://Scenes/enemy_scenes/white_flash.gdshader" id="2_5xpa1"]
-[ext_resource type="Texture2D" uid="uid://cs1q6dpcadf6v" path="res://Assets/hazard_assets/ghost.png" id="3_ndjqu"]
+[ext_resource type="Texture2D" uid="uid://cs1q6dpcadf6v" path="res://Assets/hazard_assets/Ghost.png" id="3_ndjqu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3p0hy"]
 resource_local_to_scene = true

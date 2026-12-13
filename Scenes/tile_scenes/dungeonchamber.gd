@@ -17,7 +17,7 @@ var amount_of_enemies = 0
 var killed_enemies = 0
 var enemy_objective = 0
 var enemy_list = []
-var bounds = [2, 8]
+var bounds = [3, 5]
 
 func _ready() -> void:
 	get_neighbors()

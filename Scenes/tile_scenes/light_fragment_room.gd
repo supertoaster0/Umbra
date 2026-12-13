@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 
 func _on_light_fragment_body_entered(body: Node2D) -> void:
 	if body is Player:
+		SfxManager.play_sound("FRAGMENT")
 		$LightFragment/Sprite2D.hide()
 		$LightFragment/CollisionShape2D.hide()
 		$"OPEN DUNGEON".hide()

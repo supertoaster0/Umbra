@@ -59,6 +59,7 @@ func _on_teleport_timer_timeout() -> void:
 
 func shoot():
 	await get_tree().create_timer(0.2).timeout
+	SfxManager.play_sound("GHOST")
 	var bullet = orb.instantiate()
 	bullet.position = position
 	bullet.Player = Player

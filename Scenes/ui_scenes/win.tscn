@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://copvjthf5ttny"]
+
+[ext_resource type="Script" uid="uid://bvv8tja28i4ns" path="res://win.gd" id="1_pbm1q"]
+[ext_resource type="AudioStream" uid="uid://2tl26qdlcgjk" path="res://Assets/audio_assets/Win.wav" id="2_t7imk"]
+[ext_resource type="Texture2D" uid="uid://bok33bbqgcqf0" path="res://Assets/mainmenu_BG.png" id="3_a1o7r"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="4_5uag2"]
+[ext_resource type="Texture2D" uid="uid://cmac8k6fne4o3" path="res://Assets/ui_assets/button_emblem.png" id="5_5fq2x"]
+
+[node name="win" type="Control" unique_id=630327491]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pbm1q")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=510689212]
+stream = ExtResource("2_t7imk")
+autoplay = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1264337244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_a1o7r")
+
+[node name="Label" type="Label" parent="." unique_id=1991786945]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -276.0
+offset_top = 329.0
+offset_right = 276.0
+offset_bottom = 521.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_5uag2")
+theme_override_font_sizes/font_size = 144
+text = "YOU WIN"
+
+[node name="Button" type="Button" parent="." unique_id=1889384379]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.5
+offset_top = 58.5
+offset_right = 106.5
+offset_bottom = 109.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_5uag2")
+theme_override_font_sizes/font_size = 32
+text = "back to menu"
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Button" unique_id=505760680]
+layout_mode = 0
+offset_left = -82.5
+offset_top = -11.5
+offset_right = -13.5
+offset_bottom = 57.5
+texture = ExtResource("5_5fq2x")
+
+[node name="TextureRect2" type="TextureRect" parent="Button" unique_id=1406653372]
+layout_mode = 0
+offset_left = 222.5
+offset_top = -10.5
+offset_right = 291.5
+offset_bottom = 58.5
+texture = ExtResource("5_5fq2x")
+flip_h = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

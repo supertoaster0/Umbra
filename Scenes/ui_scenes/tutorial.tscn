@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cdf6tyvsa7ecw"]
+
+[ext_resource type="Script" uid="uid://saub2flldgek" path="res://tutorial.gd" id="1_3x7q3"]
+[ext_resource type="Texture2D" uid="uid://kst2pmk56bmh" path="res://Assets/Tutorial.png" id="2_n0gvb"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="3_4t0w1"]
+
+[node name="tutorial" type="Control" unique_id=71717135]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3x7q3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1460628740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_n0gvb")
+
+[node name="Button" type="Button" parent="." unique_id=1791295970]
+layout_mode = 0
+offset_left = 683.0
+offset_top = 32.0
+offset_right = 920.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("3_4t0w1")
+theme_override_font_sizes/font_size = 32
+text = "< back to menu"
+flat = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1631811484]
+color = Color(0.28800002, 0.34239998, 0.48, 1)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

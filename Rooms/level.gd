@@ -22,6 +22,7 @@ var current_room_index = 0
 var found_exit = false
 
 func _ready() -> void:
+	SfxManager.play_sound("MENU_STOP")
 	GAME.reset()
 	generate_rooms(7, 7)
 
