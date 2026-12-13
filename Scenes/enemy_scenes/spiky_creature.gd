@@ -24,7 +24,7 @@ func lose_health(damage):
 		$AnimatedSprite2D.play("spike_attack")
 
 func _process(delta: float) -> void:
-	print("ak,eje")
+	print($PlayerCollider.monitoring)
 	if finish_appear_anim:
 		sine_timer += delta
 		$AnimatedSprite2D.position.y = sin(sine_timer * 6) * 8 -25.0
@@ -62,3 +62,11 @@ func _on_spike_timer_timeout() -> void:
 	$AnimatedSprite2D.play("Idle")
 	state = "move"
 	$PlayerCollider.monitoring = false
+
+
+func _on_player_collider_body_entered(body: Node2D) -> void:
+	if body is Player:
+		if $AnimatedSprite2D.animation == "spike_attack":
+			$AnimatedSprite2D.play("Idle")
+			state = "move"
+		body.lose_health(1)

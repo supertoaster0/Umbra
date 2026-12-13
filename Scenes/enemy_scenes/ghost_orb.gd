@@ -1,6 +1,6 @@
 extends Area2D
 
-const SPEED = 700
+const SPEED = 600
 var Player : Player
 var direction = 0
 

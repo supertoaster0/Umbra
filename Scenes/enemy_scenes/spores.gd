@@ -13,7 +13,6 @@ func _on_potency_timer_timeout() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body.lose_health(1)
-		print("tung")
 
 
 func look_towards(pos) -> float:

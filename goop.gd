@@ -24,7 +24,7 @@ func _ready() -> void:
 func lose_health(damage):
 	super(damage)
 	if health <= 0:
-		for i in 3:
+		for i in 2:
 			spawn_goop()
 	state = "hurt"
 	$AnimatedSprite2D/AnimationPlayer.play("flicker")

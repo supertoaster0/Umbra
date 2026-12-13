@@ -80,9 +80,7 @@ func enemy_died(amount):
 func get_total_enemies_that_need_to_die():
 	enemy_objective = 0
 	for i in enemy_list:
-		if i == "tar":
+		if i == "tar" or i == "goop":
 			enemy_objective += 3
-		elif i == "goop":
-			enemy_objective += 4
 		else:
 			enemy_objective += 1

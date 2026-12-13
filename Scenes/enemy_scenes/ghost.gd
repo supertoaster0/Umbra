@@ -58,6 +58,7 @@ func _on_teleport_timer_timeout() -> void:
 	state = "idle"
 
 func shoot():
+	await get_tree().create_timer(0.2).timeout
 	var bullet = orb.instantiate()
 	bullet.position = position
 	bullet.Player = Player
