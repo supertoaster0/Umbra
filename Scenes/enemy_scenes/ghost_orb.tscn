@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cy2u6rvni5qq8"]
+
+[ext_resource type="Script" uid="uid://8ns5t46v4duq" path="res://Scenes/enemy_scenes/ghost_orb.gd" id="1_1864p"]
+[ext_resource type="Texture2D" uid="uid://b8rqqnlxyaltw" path="res://Assets/hazard_assets/ghost_bullet.png" id="1_pv3d6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awwja"]
+radius = 16.03122
+
+[node name="GhostOrb" type="Area2D" unique_id=117506966]
+script = ExtResource("1_1864p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=768518366]
+scale = Vector2(2, 2)
+texture = ExtResource("1_pv3d6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=962170816]
+shape = SubResource("CircleShape2D_awwja")
+
+[node name="Timer" type="Timer" parent="." unique_id=1047810894]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

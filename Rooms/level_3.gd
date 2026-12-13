@@ -61,6 +61,8 @@ func _ready() -> void:
 	super()
 #["wisp", "goop", "wisp", "mushroom", "wisp", "goop", "goop", "golem"]
 
+#["wisp", "goop", "wisp", "mushroom", "wisp", "goop", "goop", "golem"]
+
 func _on_init_timer_timeout() -> void:
 	$InitialText/AnimationPlayer.play("fade")
 

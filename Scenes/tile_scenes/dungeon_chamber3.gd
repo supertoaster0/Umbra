@@ -5,6 +5,7 @@ var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
 var mushroom = preload("res://Scenes/enemy_scenes/mushroom.tscn")
 var goop = preload("res://Scenes/enemy_scenes/goop.tscn")
 var spikey = preload("res://Scenes/enemy_scenes/spiky_creature.tscn")
+var ghost = preload("res://Scenes/enemy_scenes/ghost.tscn")
 
 func _ready() -> void:
 	super()
@@ -45,6 +46,13 @@ func spawn_mushroom():
 	enemy.position.y = randi_range(250, 800)
 	enemy.Player = Player
 	add_child(enemy)
+
+func spawn_ghost():
+	var enemy = ghost.instantiate()
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
+	enemy.Player = Player
+	add_child(enemy)
 	
 func spawn_spikey():
 	var enemy = spikey.instantiate()
@@ -65,6 +73,8 @@ func _on_spawn_timer_timeout() -> void:
 		spawn_goop()
 	elif enemy_list[amount_of_enemies - 1] == "spikey":
 		spawn_spikey()
+	elif enemy_list[amount_of_enemies - 1] == "ghost":
+		spawn_ghost()
 	if amount_of_enemies < total_of_enemies:
 		$SpawnTimer.wait_time = randf_range(bounds[0], bounds[1])
 		$SpawnTimer.start()
