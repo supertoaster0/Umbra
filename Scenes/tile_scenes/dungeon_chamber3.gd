@@ -2,6 +2,7 @@ extends DungeonChamber
 
 var wisp = preload("res://Scenes/enemy_scenes/wisp.tscn")
 var golem = preload("res://Scenes/enemy_scenes/stone_golem.tscn")
+var mushroom = preload("res://Scenes/enemy_scenes/mushroom.tscn")
 var goop = preload("res://Scenes/enemy_scenes/goop.tscn")
 
 func _ready() -> void:
@@ -36,6 +37,13 @@ func spawn_goop():
 	enemy.position.y = randi_range(250, 800)
 	enemy.Player = Player
 	add_child(enemy)
+
+func spawn_mushroom():
+	var enemy = mushroom.instantiate()
+	enemy.position.x = randi_range(200, 800)
+	enemy.position.y = randi_range(250, 800)
+	enemy.Player = Player
+	add_child(enemy)
 	
 func _on_spawn_timer_timeout() -> void:
 	amount_of_enemies += 1
@@ -43,6 +51,8 @@ func _on_spawn_timer_timeout() -> void:
 		spawn_wisp()
 	elif enemy_list[amount_of_enemies - 1] == "golem":
 		spawn_golem()
+	elif enemy_list[amount_of_enemies - 1] == "mushroom":
+		spawn_mushroom()
 	elif enemy_list[amount_of_enemies - 1] == "goop":
 		spawn_goop()
 	if amount_of_enemies < total_of_enemies:

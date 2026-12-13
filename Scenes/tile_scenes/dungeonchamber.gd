@@ -23,7 +23,7 @@ func _ready() -> void:
 	get_neighbors()
 	enemy_list = get_parent().enemy_list
 	enemy_list.shuffle()
-	enemy_list.slice(0, randi_range(1, get_parent().enemy_list.size()))
+	enemy_list.slice(0, randi_range(1, get_parent().enemy_list.size() - GAME.current_level))
 	total_of_enemies = enemy_list.size()
 	get_total_enemies_that_need_to_die()
 	refresh_doors()

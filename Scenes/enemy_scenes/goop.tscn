@@ -212,12 +212,12 @@ script = ExtResource("1_h0n63")
 modulate = Color(1, 1, 1, 0.5294118)
 texture_filter = 1
 position = Vector2(0, 24)
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 texture = ExtResource("2_575f7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=553319844]
 material = SubResource("ShaderMaterial_k1ya6")
-position = Vector2(0, -25)
+position = Vector2(0, -27)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_whh85")
 animation = &"walk"

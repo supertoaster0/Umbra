@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b60r7abopo108" path="res://Assets/tile_assets/Dungeon_1_Tileset.png" id="1_1mfhq"]
 [ext_resource type="Script" uid="uid://3w4dfxeuxx6u" path="res://Scenes/tile_scenes/light_fragment_room.gd" id="1_ad35e"]
 [ext_resource type="Texture2D" uid="uid://dcoj8m0x0md4n" path="res://Assets/hero_assets/shadow_ellipse.png" id="2_ad35e"]
-[ext_resource type="Texture2D" uid="uid://c7c3fd32ssj8j" path="res://Assets/light_fragment.png" id="3_gc8jw"]
+[ext_resource type="Texture2D" uid="uid://c7c3fd32ssj8j" path="res://Assets/tile_assets/light_fragment.png" id="3_gc8jw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cxyw0"]
 texture = ExtResource("1_1mfhq")

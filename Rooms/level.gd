@@ -5,6 +5,8 @@ class_name Level
 @onready var Camera: Camera2D = $Camera2D
 var dungeonchamber : Resource
 var light_fragment : Resource
+var healing_room : Resource
+
 var current_room = Vector2.ZERO
 var GRID = [
 	".......",
@@ -34,6 +36,13 @@ func generate_rooms(base, height):
 				add_child(room)
 			elif GRID[i][j] == "@":
 				var room = light_fragment.instantiate()
+				room.position.x = (j - 3) * 960
+				room.position.y = (i - 3) * 960
+				room.placement = Vector2(j, i)
+				room.Player = Player
+				add_child(room)
+			elif GRID[i][j] == "&":
+				var room = healing_room.instantiate()
 				room.position.x = (j - 3) * 960
 				room.position.y = (i - 3) * 960
 				room.placement = Vector2(j, i)

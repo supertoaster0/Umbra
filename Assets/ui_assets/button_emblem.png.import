@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7c3fd32ssj8j"
-path="res://.godot/imported/light_fragment.png-45cd65626969fe7f9ede29fa97934187.ctex"
+uid="uid://cmac8k6fne4o3"
+path="res://.godot/imported/button_emblem.png-9f50368037d8a42683d60f786006fdfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/light_fragment.png"
-dest_files=["res://.godot/imported/light_fragment.png-45cd65626969fe7f9ede29fa97934187.ctex"]
+source_file="res://Assets/ui_assets/button_emblem.png"
+dest_files=["res://.godot/imported/button_emblem.png-9f50368037d8a42683d60f786006fdfd.ctex"]
 
 [params]
 

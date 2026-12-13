@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://4ibwin1t66k1"]
+
+[ext_resource type="Script" uid="uid://bgcjw3l8wpy6y" path="res://Scenes/ui_scenes/game_over.gd" id="1_02ru0"]
+[ext_resource type="Texture2D" uid="uid://bok33bbqgcqf0" path="res://Assets/mainmenu_BG.png" id="1_5gk0i"]
+[ext_resource type="Texture2D" uid="uid://dhgkm1vurfppg" path="res://Assets/ui_assets/title_emblem.png" id="2_8otaj"]
+[ext_resource type="FontFile" uid="uid://bkq8f8pt44ree" path="res://Assets/determination.ttf" id="3_hq68w"]
+[ext_resource type="Texture2D" uid="uid://cmac8k6fne4o3" path="res://Assets/ui_assets/button_emblem.png" id="4_hq68w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8otaj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hq68w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_02ru0"]
+
+[node name="GameOver" type="Node" unique_id=1408695703]
+script = ExtResource("1_02ru0")
+
+[node name="BG" type="TextureRect" parent="." unique_id=337847807]
+modulate = Color(1.7772017, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_5gk0i")
+
+[node name="Title" type="TextureRect" parent="." unique_id=1131161853]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -405.60004
+offset_top = 152.0
+offset_right = 405.60004
+offset_bottom = 490.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_8otaj")
+
+[node name="Label" type="Label" parent="Title" unique_id=1266616991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.5
+offset_top = -23.0
+offset_right = 162.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_hq68w")
+theme_override_font_sizes/font_size = 65
+text = "GAME OVER"
+
+[node name="Label" type="Label" parent="." unique_id=1050641769]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -198.5
+offset_top = -43.0
+offset_right = 198.5
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_hq68w")
+theme_override_font_sizes/font_size = 24
+text = "Your light has gone out..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Return" type="Button" parent="." unique_id=1974641421]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -286.5
+offset_top = 23.0
+offset_right = 286.5
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 1)
+theme_override_colors/font_pressed_color = Color(0.71, 0.71, 0.71, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_hq68w")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8otaj")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hq68w")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_02ru0")
+text = "Return"
+
+[node name="TextureRect" type="TextureRect" parent="Return" unique_id=1558975686]
+layout_mode = 0
+offset_left = 31.5
+offset_top = -31.5
+offset_right = 142.5
+offset_bottom = 79.5
+texture = ExtResource("4_hq68w")
+
+[node name="TextureRect2" type="TextureRect" parent="Return" unique_id=889676680]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -55.5
+offset_right = -36.5
+offset_bottom = 55.5
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_hq68w")
+flip_h = true
+
+[node name="Main Menu" type="Button" parent="." unique_id=2112353857]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -286.5
+offset_top = 96.0
+offset_right = 286.5
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.77, 0.77, 0.77, 1)
+theme_override_colors/font_pressed_color = Color(0.71, 0.71, 0.71, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_hq68w")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8otaj")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hq68w")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_02ru0")
+text = "Main Menu"
+
+[node name="TextureRect" type="TextureRect" parent="Main Menu" unique_id=235796392]
+layout_mode = 0
+offset_left = 31.5
+offset_top = -31.5
+offset_right = 142.5
+offset_bottom = 79.5
+texture = ExtResource("4_hq68w")
+
+[node name="TextureRect2" type="TextureRect" parent="Main Menu" unique_id=1504143057]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = -55.5
+offset_right = -36.5
+offset_bottom = 55.5
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_hq68w")
+flip_h = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1954060495]
+
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Main Menu" to="." method="_on_main_menu_pressed"]
