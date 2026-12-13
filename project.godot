@@ -25,7 +25,6 @@ SfxManager="*uid://ymqetcot0j13"
 window/size/viewport_width=960
 window/size/viewport_height=960
 window/stretch/mode="viewport"
-window/stretch/aspect="expand"
 
 [input]
 
